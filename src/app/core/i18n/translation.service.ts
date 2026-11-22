@@ -8,7 +8,25 @@ import { DICIONARIO_COMUM } from './dicionarios/comum';
 import { DICIONARIO_DASHBOARD } from './dicionarios/dashboard';
 import { DICIONARIO_GEOGRAFIA } from './dicionarios/geografia';
 import { DICIONARIO_LUGARES } from './dicionarios/lugares';
+import { DICIONARIO_AJUSTES } from './dicionarios/ajustes';
+import { DICIONARIO_ASSINATURAS } from './dicionarios/assinaturas';
+import { DICIONARIO_CUPONS } from './dicionarios/cupons';
+import { DICIONARIO_DENUNCIAS } from './dicionarios/denuncias';
+import { DICIONARIO_ESTORNO } from './dicionarios/estorno';
+import { DICIONARIO_EXPIRACAO } from './dicionarios/expiracao';
+import { DICIONARIO_FILAS } from './dicionarios/filas';
+import { DICIONARIO_FINANCEIRO } from './dicionarios/financeiro';
+import { DICIONARIO_HUB_CONTEUDO } from './dicionarios/hub-conteudo';
+import { DICIONARIO_LOGS_ASAAS } from './dicionarios/logs-asaas';
 import { DICIONARIO_LUGARES_RELEVANTES } from './dicionarios/lugares-relevantes';
+import { DICIONARIO_MALA } from './dicionarios/mala';
+import { DICIONARIO_MAYA } from './dicionarios/maya';
+import { DICIONARIO_METODOS_PAGAMENTO } from './dicionarios/metodos-pagamento';
+import { DICIONARIO_PAGAMENTOS } from './dicionarios/pagamentos';
+import { DICIONARIO_PLANOS } from './dicionarios/planos';
+import { DICIONARIO_PRO_PROMOCIONAL } from './dicionarios/pro-promocional';
+import { DICIONARIO_PUBLICACOES } from './dicionarios/publicacoes';
+import { DICIONARIO_SAUDE } from './dicionarios/saude';
 import { DICIONARIO_SHELL } from './dicionarios/shell';
 import { DICIONARIO_VIAGENS } from './dicionarios/viagens';
 import { DICIONARIO_USUARIOS } from './dicionarios/usuarios';
@@ -27,6 +45,24 @@ const DICIONARIOS: Dicionario[] = [
   DICIONARIO_LUGARES,
   DICIONARIO_LUGARES_RELEVANTES,
   DICIONARIO_VIAGENS,
+  DICIONARIO_DENUNCIAS,
+  DICIONARIO_PUBLICACOES,
+  DICIONARIO_FINANCEIRO,
+  DICIONARIO_PLANOS,
+  DICIONARIO_CUPONS,
+  DICIONARIO_PRO_PROMOCIONAL,
+  DICIONARIO_PAGAMENTOS,
+  DICIONARIO_ASSINATURAS,
+  DICIONARIO_ESTORNO,
+  DICIONARIO_METODOS_PAGAMENTO,
+  DICIONARIO_LOGS_ASAAS,
+  DICIONARIO_EXPIRACAO,
+  DICIONARIO_MAYA,
+  DICIONARIO_MALA,
+  DICIONARIO_HUB_CONTEUDO,
+  DICIONARIO_FILAS,
+  DICIONARIO_SAUDE,
+  DICIONARIO_AJUSTES,
 ];
 
 function mesclar(dicionarios: Dicionario[]): Record<Locale, Record<string, string>> {

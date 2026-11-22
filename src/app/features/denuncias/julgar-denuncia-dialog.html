@@ -1,0 +1,23 @@
+<div class="dialogo">
+  <h2 class="dialogo__titulo">{{ i18n.t('denuncias.julgar') }}</h2>
+  <p class="dialogo__categoria">{{ dados.denuncia.category }}</p>
+  @if (dados.denuncia.description) {
+    <p class="dialogo__descricao">{{ dados.denuncia.description }}</p>
+  }
+
+  <div class="opcoes">
+    <label class="check"><input type="checkbox" [checked]="removerConteudo()" (change)="removerConteudo.set(!removerConteudo())" /> {{ i18n.t('denuncias.removerConteudo') }}</label>
+    <label class="check"><input type="checkbox" [checked]="desativarConta()" (change)="desativarConta.set(!desativarConta())" /> {{ i18n.t('denuncias.desativarConta') }}</label>
+  </div>
+
+  <label class="campo-motivo">
+    <span>{{ i18n.t('denuncias.motivo') }}</span>
+    <textarea [value]="motivo()" (input)="motivo.set($any($event.target).value)"></textarea>
+  </label>
+
+  <div class="dialogo__acoes">
+    <mt-button variante="contorno" (click)="cancelar()">{{ i18n.t('comum.cancelar') }}</mt-button>
+    <mt-button variante="contorno" (click)="resolver('dismissed')">{{ i18n.t('denuncias.improcedente') }}</mt-button>
+    <mt-button variante="perigo" (click)="resolver('resolved')">{{ i18n.t('denuncias.procedente') }}</mt-button>
+  </div>
+</div>

@@ -13,17 +13,6 @@ export const DICIONARIO_AUTH: Record<Locale, Record<string, string>> = {
     'auth.erroEntrada': 'Não foi possível entrar. Confira o e-mail e a senha.',
     'auth.semConta': 'Conta de administrador, separada da conta do app.',
   },
-  'pt-PT': {
-    'auth.kicker': 'Painel MayahTrip',
-    'auth.titulo': 'Entrar',
-    'auth.subtitulo': 'Operar a plataforma: contas, viagens, cobrança e comunidade.',
-    'auth.campoEmail': 'E-mail',
-    'auth.campoSenha': 'Palavra-passe',
-    'auth.botaoEntrar': 'Entrar',
-    'auth.entrando': 'A entrar…',
-    'auth.erroEntrada': 'Não foi possível entrar. Confirme o e-mail e a palavra-passe.',
-    'auth.semConta': 'Conta de administrador, separada da conta da aplicação.',
-  },
   en: {
     'auth.kicker': 'MayahTrip panel',
     'auth.titulo': 'Sign in',

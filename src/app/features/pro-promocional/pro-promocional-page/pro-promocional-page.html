@@ -1,0 +1,35 @@
+<div class="pagina__topo">
+  <h1 class="pagina__titulo">{{ i18n.t('pro.titulo') }}</h1>
+  <p class="pagina__subtitulo">{{ i18n.t('pro.subtitulo') }}</p>
+</div>
+
+<mt-card class="busca">
+  <div class="busca__caixa">
+    <input type="text" [value]="busca()" (input)="aoDigitar($any($event.target).value)" [placeholder]="i18n.t('pro.buscarPlaceholder')" />
+    @if (candidatos().length) {
+      <ul class="lista-candidatos">
+        @for (c of candidatos(); track c.id) {
+          <li>
+            <span>{{ c.name }} · {{ c.email }}</span>
+            <mt-button variante="fantasma" (click)="conceder(c)">{{ i18n.t('pro.conceder') }}</mt-button>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</mt-card>
+
+<mt-card [semPadding]="true">
+  <mt-data-table [colunas]="colunas" [linhas]="concessoes()" [carregando]="carregando()" [tituloVazio]="i18n.t('pro.vazioTitulo')">
+    <ng-template #acoesLinha let-item>
+      @if (item.revokedAt) {
+        <mt-badge tom="neutro">{{ i18n.t('pro.revogada') }}</mt-badge>
+      } @else {
+        <div class="linha-acoes">
+          <mt-badge tom="sucesso">{{ i18n.t('pro.ativa') }}</mt-badge>
+          <mt-button variante="perigo" (click)="revogar(item)">{{ i18n.t('pro.revogar') }}</mt-button>
+        </div>
+      }
+    </ng-template>
+  </mt-data-table>
+</mt-card>

@@ -73,4 +73,10 @@ export class PaisesListPage implements OnInit {
   urlCapa(pais: Pais): string | null {
     return pais.coverStorageKey ? this.api.urlCapaPais(pais.id) : null;
   }
+
+  urlBandeira(pais: Pais): string | null {
+    const iso = pais.iso2?.trim().toLowerCase();
+    if (!iso || !/^[a-z]{2}$/.test(iso)) return null;
+    return `https://flagcdn.com/w40/${iso}.png`;
+  }
 }

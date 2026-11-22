@@ -1,0 +1,49 @@
+<div class="pagina__topo">
+  <div>
+    <h1 class="pagina__titulo">{{ i18n.t('saude.titulo') }}</h1>
+    <p class="pagina__subtitulo">{{ i18n.t('saude.subtitulo') }}</p>
+  </div>
+  <mt-button variante="contorno" (click)="carregar()">{{ i18n.t('saude.atualizar') }}</mt-button>
+</div>
+
+@if (carregando()) {
+  <div class="carregando"><mt-spinner [tamanho]="32" /></div>
+} @else if (saude(); as dados) {
+  <mt-card class="secao">
+    <h2 class="secao__titulo">{{ i18n.t('saude.servicos') }}</h2>
+    <div class="servicos">
+      @for (servico of dados.services; track servico.name) {
+        <div class="servico">
+          <span class="servico__nome">{{ servico.name }}</span>
+          <mt-badge [tom]="tomDoStatus(servico.status)">{{ rotuloDoStatus(servico.status) }}</mt-badge>
+          @if (servico.detail) {
+            <span class="servico__detalhe">{{ servico.detail }}</span>
+          }
+        </div>
+      }
+    </div>
+  </mt-card>
+
+  <mt-card class="secao">
+    <h2 class="secao__titulo">{{ i18n.t('saude.host') }}</h2>
+    @if (dados.host.cpu === null) {
+      <p class="aviso">{{ i18n.t('saude.hostIndisponivel') }}</p>
+    } @else {
+      <div class="host">
+        <div><strong>{{ dados.host.cpu }}%</strong><span>CPU</span></div>
+        <div><strong>{{ dados.host.memory }}%</strong><span>Memória</span></div>
+        <div><strong>{{ dados.host.disk }}%</strong><span>Disco</span></div>
+      </div>
+    }
+  </mt-card>
+
+  <mt-card class="secao" [semPadding]="true">
+    <h2 class="secao__titulo secao__titulo--com-padding">{{ i18n.t('saude.integracoes') }}</h2>
+    <mt-data-table [colunas]="colunasIntegracoes" [linhas]="dados.integration" />
+  </mt-card>
+
+  <mt-card class="secao" [semPadding]="true">
+    <h2 class="secao__titulo secao__titulo--com-padding">{{ i18n.t('saude.falhasRecentes') }}</h2>
+    <mt-data-table [colunas]="colunasFalhas" [linhas]="dados.integrationFailures" [tituloVazio]="i18n.t('saude.vazioFalhas')" />
+  </mt-card>
+}

@@ -1,0 +1,138 @@
+:host {
+  display: block;
+}
+
+.pagina__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--esp-16);
+  margin-bottom: var(--esp-20);
+}
+
+.pagina__titulo {
+  margin: 0;
+  font-size: var(--tipo-h1-tam);
+  font-weight: var(--tipo-h1-peso);
+  letter-spacing: var(--tipo-h1-tracking);
+  color: var(--cor-texto-primario);
+}
+
+.pagina__subtitulo {
+  margin: var(--esp-4) 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: var(--tipo-sm-tam);
+}
+
+.campo-ano {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--tipo-xs-tam);
+  font-weight: 700;
+  color: var(--cor-texto-secundario);
+}
+
+.campo-ano input {
+  height: 36px;
+  width: 100px;
+  padding: 0 var(--esp-10);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  font-family: var(--fonte-corpo);
+  font-size: var(--tipo-sm-tam);
+}
+
+.carregando {
+  display: flex;
+  justify-content: center;
+  padding: var(--esp-40);
+}
+
+.grade-moedas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--esp-16);
+  margin-bottom: var(--esp-16);
+}
+
+.cartao-moeda__titulo {
+  margin: 0 0 var(--esp-12);
+  font-size: var(--tipo-h2-tam);
+  font-weight: var(--tipo-h2-peso);
+  color: var(--cor-texto-primario);
+}
+
+.cartao-moeda dl {
+  margin: 0;
+  display: grid;
+  gap: var(--esp-8);
+}
+
+.cartao-moeda div {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--tipo-sm-tam);
+}
+
+.cartao-moeda dt {
+  color: var(--cor-texto-secundario);
+}
+
+.cartao-moeda dd {
+  margin: 0;
+  font-weight: 700;
+  color: var(--cor-texto-primario);
+}
+
+.cartao-moeda .destaque dd {
+  color: var(--cor-acao);
+  font-size: var(--tipo-corpo-tam);
+}
+
+.secao {
+  margin-bottom: var(--esp-16);
+}
+
+.secao__titulo {
+  margin: 0 0 var(--esp-16);
+  font-size: var(--tipo-h2-tam);
+  font-weight: var(--tipo-h2-peso);
+  color: var(--cor-texto-primario);
+}
+
+.assinaturas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-16);
+}
+
+.assinatura-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 100px;
+}
+
+.assinatura-item strong {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--cor-texto-primario);
+}
+
+.assinatura-item span {
+  font-size: var(--tipo-xs-tam);
+  color: var(--cor-texto-secundario);
+}
+
+.grafico {
+  display: block;
+  height: 280px;
+}
+
+.vazio {
+  text-align: center;
+  color: var(--cor-texto-terciario);
+  padding: var(--esp-40) 0;
+  margin: 0;
+}

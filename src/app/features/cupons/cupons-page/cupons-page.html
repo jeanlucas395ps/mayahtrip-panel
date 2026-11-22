@@ -1,0 +1,41 @@
+<div class="pagina__topo">
+  <h1 class="pagina__titulo">{{ i18n.t('cupons.titulo') }}</h1>
+  <p class="pagina__subtitulo">{{ i18n.t('cupons.subtitulo') }}</p>
+</div>
+
+<mt-card class="formulario">
+  <form [formGroup]="formulario" (ngSubmit)="salvar()" novalidate>
+    <div class="linha">
+      <mt-form-field [rotulo]="i18n.t('cupons.campoCodigo')" [obrigatorio]="true">
+        <input type="text" formControlName="code" />
+      </mt-form-field>
+      <mt-form-field [rotulo]="i18n.t('cupons.campoDias')" [obrigatorio]="true">
+        <input type="number" formControlName="freeDays" />
+      </mt-form-field>
+      <mt-form-field [rotulo]="i18n.t('cupons.campoValidade')">
+        <input type="date" formControlName="validUntil" />
+      </mt-form-field>
+      <label class="check">
+        <input type="checkbox" formControlName="isActive" />
+        {{ i18n.t('cupons.campoAtivo') }}
+      </label>
+    </div>
+    <div class="acoes">
+      @if (editandoId()) {
+        <mt-button variante="contorno" tipo="button" (click)="cancelarEdicao()">{{ i18n.t('comum.cancelar') }}</mt-button>
+      }
+      <mt-button tipo="submit">{{ i18n.t('cupons.salvar') }}</mt-button>
+    </div>
+  </form>
+</mt-card>
+
+<mt-card [semPadding]="true">
+  <mt-data-table [colunas]="colunas" [linhas]="cupons()" [carregando]="carregando()" [tituloVazio]="i18n.t('cupons.vazioTitulo')">
+    <ng-template #acoesLinha let-cupom>
+      <div class="linha-acoes">
+        <mt-button variante="fantasma" (click)="editar(cupom)">{{ i18n.t('cupons.editar') }}</mt-button>
+        <mt-button variante="perigo" (click)="excluir(cupom)">{{ i18n.t('cupons.excluir') }}</mt-button>
+      </div>
+    </ng-template>
+  </mt-data-table>
+</mt-card>

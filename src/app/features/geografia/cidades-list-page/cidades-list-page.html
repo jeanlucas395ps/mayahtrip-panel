@@ -21,13 +21,21 @@
 <mt-card [semPadding]="true">
   <mt-data-table [colunas]="colunas" [linhas]="cidades()" [carregando]="carregando()" [tituloVazio]="i18n.t('geo.vazioCidadesTitulo')" (linhaClicada)="abrir($event)">
     <ng-template #capaLinha let-cidade>
-      @if (urlCapa(cidade); as url) {
-        <img class="capa" [src]="url" [alt]="cidade.name" />
-      } @else {
-        <div class="capa capa--vazia">{{ i18n.t('geo.semCapa') }}</div>
-      }
+      <div class="capa-com-bandeira">
+        @if (urlBandeira(cidade); as bandeira) {
+          <img class="bandeira" [src]="bandeira" [alt]="cidade.countryIso2 || ''" width="28" height="20" loading="lazy" />
+        } @else {
+          <span class="bandeira bandeira--vazia">{{ (cidade.countryIso2 || '—').toUpperCase() }}</span>
+        }
+        @if (urlCapa(cidade); as url) {
+          <img class="capa" [src]="url" [alt]="cidade.name" />
+        }
+      </div>
     </ng-template>
     <ng-template #acoesLinha let-cidade>
+      @if (cidade.isRelevant) {
+        <mt-badge tom="sucesso">{{ i18n.t('geo.colunaRelevante') }} · #{{ cidade.relevantSort }}</mt-badge>
+      }
       @if (cidade.isPopular) {
         <mt-badge tom="info">{{ i18n.t('geo.colunaPopular') }} · #{{ cidade.popularSort }}</mt-badge>
       }

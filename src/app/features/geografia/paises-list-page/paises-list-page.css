@@ -70,6 +70,35 @@
   font-size: var(--tipo-sm-tam);
 }
 
+.capa-com-bandeira {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bandeira {
+  display: block;
+  width: 28px;
+  height: 20px;
+  border-radius: 3px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(21, 18, 46, 0.08);
+  flex-shrink: 0;
+}
+
+.bandeira--vazia {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 20px;
+  border-radius: 3px;
+  background: var(--cor-fundo-pagina);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--cor-texto-terciario);
+}
+
 .capa {
   display: block;
   width: 56px;

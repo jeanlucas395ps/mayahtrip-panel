@@ -9,6 +9,12 @@
 } @else {
   <div class="pagina__topo">
     <h1 class="pagina__titulo">{{ ehNovo ? i18n.t('geo.novaCidade') : (cidade()?.name ?? '') }}</h1>
+    @if (cidade()?.isRelevant) {
+      <mt-badge tom="sucesso">{{ i18n.t('geo.colunaRelevante') }} · #{{ cidade()?.relevantSort }}</mt-badge>
+    }
+    @if (cidade()?.isPopular) {
+      <mt-badge tom="info">{{ i18n.t('geo.colunaPopular') }} · #{{ cidade()?.popularSort }}</mt-badge>
+    }
   </div>
 
   <div class="grade">
@@ -71,6 +77,14 @@
         </label>
         <mt-form-field [rotulo]="i18n.t('geo.campoOrdemPopular')">
           <input type="number" formControlName="popularSort" />
+        </mt-form-field>
+
+        <label class="check">
+          <input type="checkbox" formControlName="isRelevant" />
+          {{ i18n.t('geo.campoRelevante') }}
+        </label>
+        <mt-form-field [rotulo]="i18n.t('geo.campoOrdemRelevante')">
+          <input type="number" formControlName="relevantSort" />
         </mt-form-field>
 
         <mt-button tipo="submit">{{ i18n.t('comum.salvar') }}</mt-button>

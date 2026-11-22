@@ -1,0 +1,20 @@
+<div class="pagina__topo">
+  <h1 class="pagina__titulo">{{ i18n.t('metodos.titulo') }}</h1>
+  <p class="pagina__subtitulo">{{ i18n.t('metodos.subtitulo') }}</p>
+</div>
+
+@if (carregando()) {
+  <div class="carregando"><mt-spinner [tamanho]="32" /></div>
+} @else {
+  <mt-card>
+    <ul class="lista">
+      @for (item of metodos(); track item.method) {
+        <li>
+          <span class="nome">{{ i18n.t('metodos.' + item.method) }}</span>
+          <span class="estado">{{ item.isEnabled ? i18n.t('metodos.ativado') : i18n.t('metodos.desativado') }}</span>
+          <mt-toggle [ligado]="item.isEnabled" (mudou)="alternar(item)" />
+        </li>
+      }
+    </ul>
+  </mt-card>
+}

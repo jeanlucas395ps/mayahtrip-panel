@@ -1,0 +1,23 @@
+<div class="pagina__topo">
+  <h1 class="pagina__titulo">{{ i18n.t('logs.titulo') }}</h1>
+  <p class="pagina__subtitulo">{{ i18n.t('logs.subtitulo') }}</p>
+</div>
+
+<div class="abas">
+  <button type="button" [class.ativa]="aba() === 'logs'" (click)="aba.set('logs')">{{ i18n.t('logs.abaLogs') }}</button>
+  <button type="button" [class.ativa]="aba() === 'eventos'" (click)="aba.set('eventos')">{{ i18n.t('logs.abaEventos') }}</button>
+</div>
+
+@if (aba() === 'logs') {
+  <mt-card [semPadding]="true">
+    <mt-data-table [colunas]="colunasLogs" [linhas]="logs()" [carregando]="carregando()" [tituloVazio]="i18n.t('logs.vazioLogs')">
+      <ng-template #acoesLinha let-item>
+        <mt-badge [tom]="tomDoStatus(item.status)">{{ item.status }}</mt-badge>
+      </ng-template>
+    </mt-data-table>
+  </mt-card>
+} @else {
+  <mt-card [semPadding]="true">
+    <mt-data-table [colunas]="colunasEventos" [linhas]="eventos()" [tituloVazio]="i18n.t('logs.vazioEventos')" />
+  </mt-card>
+}

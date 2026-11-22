@@ -1,0 +1,69 @@
+:host {
+  display: block;
+  background: var(--cor-superficie);
+  border-radius: var(--raio-cartao);
+  padding: var(--esp-24);
+  width: min(440px, 92vw);
+  box-shadow: var(--sombra-flutuante);
+}
+
+.dialogo__titulo {
+  margin: 0 0 var(--esp-6);
+  font-size: var(--tipo-h2-tam);
+  font-weight: var(--tipo-h2-peso);
+  color: var(--cor-texto-primario);
+}
+
+.dialogo__categoria {
+  margin: 0 0 var(--esp-8);
+  font-size: var(--tipo-sm-tam);
+  font-weight: 700;
+  color: var(--cor-acao);
+  text-transform: capitalize;
+}
+
+.dialogo__descricao {
+  margin: 0 0 var(--esp-16);
+  font-size: var(--tipo-sm-tam);
+  color: var(--cor-texto-secundario);
+}
+
+.opcoes {
+  display: grid;
+  gap: var(--esp-8);
+  margin-bottom: var(--esp-16);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-8);
+  font-size: var(--tipo-sm-tam);
+  color: var(--cor-texto-primario);
+}
+
+.campo-motivo {
+  display: grid;
+  gap: 4px;
+  margin-bottom: var(--esp-20);
+  font-size: var(--tipo-xs-tam);
+  font-weight: 700;
+  color: var(--cor-texto-secundario);
+}
+
+.campo-motivo textarea {
+  min-height: 72px;
+  padding: var(--esp-10) var(--esp-12);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  font-family: var(--fonte-corpo);
+  font-size: var(--tipo-sm-tam);
+  resize: vertical;
+}
+
+.dialogo__acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--esp-10);
+  flex-wrap: wrap;
+}

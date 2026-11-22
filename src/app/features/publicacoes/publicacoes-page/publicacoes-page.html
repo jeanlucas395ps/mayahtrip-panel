@@ -1,0 +1,73 @@
+<div class="pagina__topo">
+  <h1 class="pagina__titulo">{{ i18n.t('publicacoes.titulo') }}</h1>
+  <p class="pagina__subtitulo">{{ i18n.t('publicacoes.subtitulo') }}</p>
+</div>
+
+<mt-card class="filtros">
+  <form class="filtros__linha" (ngSubmit)="carregar()">
+    <input type="text" [(ngModel)]="filtro.q" name="q" [placeholder]="i18n.t('publicacoes.buscarPlaceholder')" />
+    <label class="campo-data"><span>{{ i18n.t('publicacoes.filtroDe') }}</span><input type="date" [(ngModel)]="filtro.from" name="from" /></label>
+    <label class="campo-data"><span>{{ i18n.t('publicacoes.filtroAte') }}</span><input type="date" [(ngModel)]="filtro.to" name="to" /></label>
+    <mt-button tipo="submit" variante="contorno">{{ i18n.t('comum.buscar') }}</mt-button>
+  </form>
+</mt-card>
+
+@if (carregando()) {
+  <div class="carregando"><mt-spinner /></div>
+} @else if (publicacoes().length === 0) {
+  <mt-card><mt-empty-state [titulo]="i18n.t('publicacoes.vazioTitulo')" /></mt-card>
+} @else {
+  <div class="lista">
+    @for (p of publicacoes(); track p.id) {
+      <mt-card class="post">
+        <div class="post__cabecalho">
+          <div>
+            <strong class="post__autor">{{ p.authorName }}</strong>
+            @if (p.placeName) {
+              <span class="post__lugar">· {{ p.placeName }}</span>
+            }
+            @if (p.rating) {
+              <span class="post__nota">★ {{ p.rating }}</span>
+            }
+          </div>
+          <mt-badge [tom]="tomDoStatus(p.status)">{{ rotuloDoStatus(p.status) }}</mt-badge>
+        </div>
+
+        @if (p.content) {
+          <p class="post__conteudo">{{ p.content }}</p>
+        }
+
+        <div class="post__rodape">
+          <span class="post__metrica">♥ {{ p.likeCount }}</span>
+          <button type="button" class="post__link" (click)="alternarExpandida(p.id)">
+            {{ i18n.t('publicacoes.verComentarios') }} ({{ p.commentCount }})
+          </button>
+          <div class="post__acoes">
+            <mt-button [variante]="removida(p.status) ? 'contorno' : 'perigo'" (click)="alterarPublicacao(p)">
+              {{ removida(p.status) ? i18n.t('publicacoes.restaurar') : i18n.t('publicacoes.remover') }}
+            </mt-button>
+          </div>
+        </div>
+
+        @if (expandidas().has(p.id)) {
+          <div class="comentarios">
+            @if (p.comments.length === 0) {
+              <p class="comentarios__vazio">{{ i18n.t('publicacoes.semComentarios') }}</p>
+            }
+            @for (c of p.comments; track c.id) {
+              <div class="comentario">
+                <div>
+                  <strong>{{ c.authorName }}</strong>
+                  <p>{{ c.content }}</p>
+                </div>
+                <mt-button variante="fantasma" (click)="alterarComentario(c)">
+                  {{ c.removed ? i18n.t('publicacoes.restaurar') : i18n.t('publicacoes.remover') }}
+                </mt-button>
+              </div>
+            }
+          </div>
+        }
+      </mt-card>
+    }
+  </div>
+}

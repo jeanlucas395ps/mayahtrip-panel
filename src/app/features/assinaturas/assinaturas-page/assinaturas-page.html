@@ -1,0 +1,32 @@
+<div class="pagina__topo">
+  <h1 class="pagina__titulo">{{ i18n.t('assinaturas.titulo') }}</h1>
+  <p class="pagina__subtitulo">{{ i18n.t('assinaturas.subtitulo') }}</p>
+</div>
+
+<mt-card class="filtros">
+  <form [formGroup]="filtros" (ngSubmit)="carregar()" novalidate>
+    <input type="text" formControlName="email" [placeholder]="i18n.t('assinaturas.filtroEmail')" />
+    <input type="text" formControlName="status" [placeholder]="i18n.t('assinaturas.filtroStatus')" />
+    <input type="text" formControlName="plan" [placeholder]="i18n.t('assinaturas.filtroPlano')" />
+    <label><input type="checkbox" formControlName="cancelled" /> {{ i18n.t('assinaturas.filtroCancelada') }}</label>
+    <label><input type="checkbox" formControlName="refunded" /> {{ i18n.t('assinaturas.filtroEstornada') }}</label>
+    <label><input type="checkbox" formControlName="provider" /> {{ i18n.t('assinaturas.filtroProvedor') }}</label>
+    <mt-button tipo="submit" variante="contorno">{{ i18n.t('comum.buscar') }}</mt-button>
+  </form>
+</mt-card>
+
+<mt-card [semPadding]="true">
+  <mt-data-table [colunas]="colunas" [linhas]="assinaturas()" [carregando]="carregando()" [tituloVazio]="i18n.t('assinaturas.vazioTitulo')">
+    <ng-template #acoesLinha let-a>
+      <div class="linha-acoes">
+        @if (a.coupon) {
+          <mt-badge tom="info">{{ i18n.t('assinaturas.selosCupom') }}</mt-badge>
+        }
+        @if (a.promo) {
+          <mt-badge tom="info">{{ i18n.t('assinaturas.selosPromo') }}</mt-badge>
+        }
+        <mt-badge [tom]="tomDoStatus(a.status)">{{ a.status }}</mt-badge>
+      </div>
+    </ng-template>
+  </mt-data-table>
+</mt-card>

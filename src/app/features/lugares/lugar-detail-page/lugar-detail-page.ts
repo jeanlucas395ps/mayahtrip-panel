@@ -26,7 +26,7 @@ import {
   type VisitaLugar,
 } from '../lugares-api.service';
 
-const LOCALES: IdiomaCatalogo[] = ['pt-BR', 'pt-PT', 'en', 'es'];
+const LOCALES: IdiomaCatalogo[] = ['pt-BR', 'en', 'es'];
 
 @Component({
   selector: 'app-lugar-detail-page',

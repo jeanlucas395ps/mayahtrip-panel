@@ -1,0 +1,31 @@
+@if (carregando()) {
+  <div class="carregando"><mt-spinner [tamanho]="32" /></div>
+} @else if (fontes().length === 0) {
+  <mt-card>{{ i18n.t('hub.vazioFontes') }}</mt-card>
+} @else {
+  <div class="fontes">
+    @for (fonte of fontes(); track fonte.id) {
+      <mt-card class="fonte" [formGroup]="formularioDe(fonte.id)">
+        <div class="fonte__topo">
+          <div>
+            <h2 class="fonte__nome">{{ fonte.name }}</h2>
+            <p class="fonte__meta">{{ fonte.provider ?? '—' }} · {{ fonte.sourceType }} · {{ fonte.licenseLabel }}</p>
+          </div>
+          <mt-toggle [ligado]="fonte.isActive" (mudou)="alternarAtiva(fonte)" />
+        </div>
+
+        <div class="fonte__permissoes">
+          <span [class.inativo]="!fonte.canStore">{{ i18n.t('hub.podeArmazenar') }}</span>
+          <span [class.inativo]="!fonte.canRepublish">{{ i18n.t('hub.podeRepublicar') }}</span>
+        </div>
+
+        <div class="fonte__politica">
+          <label>{{ i18n.t('hub.campoLimiteTaxa') }} <input type="number" formControlName="rateLimitPerMinute" /></label>
+          <label>{{ i18n.t('hub.campoTermos') }} <input type="text" formControlName="termsUrl" /></label>
+          <label class="notas">{{ i18n.t('hub.campoNotas') }} <input type="text" formControlName="notes" /></label>
+          <mt-button variante="contorno" (click)="salvarPolitica(fonte)">{{ i18n.t('hub.salvarPolitica') }}</mt-button>
+        </div>
+      </mt-card>
+    }
+  </div>
+}

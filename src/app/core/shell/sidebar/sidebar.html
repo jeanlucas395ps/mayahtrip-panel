@@ -8,17 +8,9 @@
     <div class="grupo">
       <p class="grupo__titulo">{{ i18n.t(grupo.tituloChave) }}</p>
       @for (item of grupo.itens; track item.rotuloChave) {
-        <a
-          class="item"
-          [routerLink]="item.rota"
-          [routerLinkActive]="item.implementado ? 'item--ativo' : ''"
-          [routerLinkActiveOptions]="{ exact: false }"
-        >
+        <a class="item" [routerLink]="item.rota" routerLinkActive="item--ativo" [routerLinkActiveOptions]="{ exact: false }">
           <mt-icon [nome]="item.icone" />
           <span class="item__rotulo">{{ i18n.t(item.rotuloChave) }}</span>
-          @if (!item.implementado) {
-            <span class="item__selo" [title]="i18n.t('shell.painelClassico')">●</span>
-          }
         </a>
       }
     </div>

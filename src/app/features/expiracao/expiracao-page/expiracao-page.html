@@ -1,0 +1,15 @@
+<div class="pagina__topo">
+  <div>
+    <h1 class="pagina__titulo">{{ i18n.t('expiracao.titulo') }}</h1>
+    <p class="pagina__subtitulo">{{ i18n.t('expiracao.subtitulo') }}</p>
+  </div>
+  <mt-button [carregando]="executando()" (click)="executarAgora()">{{ i18n.t('expiracao.executarAgora') }}</mt-button>
+</div>
+
+<mt-card [semPadding]="true">
+  <mt-data-table [colunas]="colunas" [linhas]="execucoes()" [carregando]="carregando()" [tituloVazio]="i18n.t('expiracao.vazioTitulo')">
+    <ng-template #acoesLinha let-item>
+      <mt-badge [tom]="tomDoStatus(item.status)">{{ item.status }}</mt-badge>
+    </ng-template>
+  </mt-data-table>
+</mt-card>

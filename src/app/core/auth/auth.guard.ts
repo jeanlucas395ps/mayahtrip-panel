@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { selectEstaAutenticado } from '../state/auth/auth.selectors';
 
-/** Protege tudo fora de `/entrar` e `/legado` — sem sessão, volta para o login. */
+/** Protege tudo fora de `/entrar` — sem sessão, volta para o login. */
 export const authGuard: CanActivateFn = (_route, state) => {
   const store = inject(Store);
   const router = inject(Router);

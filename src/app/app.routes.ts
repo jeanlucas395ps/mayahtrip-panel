@@ -7,13 +7,6 @@ export const routes: Routes = [
     loadComponent: () => import('./features/auth/login-page/login-page').then((m) => m.LoginPage),
   },
   {
-    // Painel atual, intacto, enquanto cada tela migra — ver
-    // `plan/reconstrucao-painel-plan.md`. Faz seu próprio login (sessão
-    // isolada do painel novo) e não depende do AuthGuard.
-    path: 'legado',
-    loadComponent: () => import('./legacy/app').then((m) => m.LegacyPanel),
-  },
-  {
     path: '',
     canActivate: [authGuard],
     loadComponent: () => import('./core/shell/app-shell/app-shell').then((m) => m.AppShell),
@@ -73,6 +66,96 @@ export const routes: Routes = [
         path: 'viagens',
         loadComponent: () => import('./features/viagens/viagens-page/viagens-page').then((m) => m.ViagensPage),
         data: { titulo: 'viagens.titulo' },
+      },
+      {
+        path: 'denuncias',
+        loadComponent: () => import('./features/denuncias/denuncias-page/denuncias-page').then((m) => m.DenunciasPage),
+        data: { titulo: 'denuncias.titulo' },
+      },
+      {
+        path: 'publicacoes',
+        loadComponent: () => import('./features/publicacoes/publicacoes-page/publicacoes-page').then((m) => m.PublicacoesPage),
+        data: { titulo: 'publicacoes.titulo' },
+      },
+      {
+        path: 'financeiro',
+        loadComponent: () => import('./features/financeiro/financeiro-page/financeiro-page').then((m) => m.FinanceiroPage),
+        data: { titulo: 'financeiro.titulo' },
+      },
+      {
+        path: 'planos',
+        loadComponent: () => import('./features/planos/planos-page/planos-page').then((m) => m.PlanosPage),
+        data: { titulo: 'planos.titulo' },
+      },
+      {
+        path: 'cupons',
+        loadComponent: () => import('./features/cupons/cupons-page/cupons-page').then((m) => m.CuponsPage),
+        data: { titulo: 'cupons.titulo' },
+      },
+      {
+        path: 'pro-promocional',
+        loadComponent: () => import('./features/pro-promocional/pro-promocional-page/pro-promocional-page').then((m) => m.ProPromocionalPage),
+        data: { titulo: 'pro.titulo' },
+      },
+      {
+        path: 'pagamentos',
+        loadComponent: () => import('./features/pagamentos/pagamentos-page/pagamentos-page').then((m) => m.PagamentosPage),
+        data: { titulo: 'pagamentos.titulo' },
+      },
+      {
+        path: 'assinaturas',
+        loadComponent: () => import('./features/assinaturas/assinaturas-page/assinaturas-page').then((m) => m.AssinaturasPage),
+        data: { titulo: 'assinaturas.titulo' },
+      },
+      {
+        path: 'estorno',
+        loadComponent: () => import('./features/estorno/estorno-page/estorno-page').then((m) => m.EstornoPage),
+        data: { titulo: 'estorno.titulo' },
+      },
+      {
+        path: 'metodos-pagamento',
+        loadComponent: () => import('./features/metodos-pagamento/metodos-pagamento-page/metodos-pagamento-page').then((m) => m.MetodosPagamentoPage),
+        data: { titulo: 'metodos.titulo' },
+      },
+      {
+        path: 'logs-asaas',
+        loadComponent: () => import('./features/logs-asaas/logs-asaas-page/logs-asaas-page').then((m) => m.LogsAsaasPage),
+        data: { titulo: 'logs.titulo' },
+      },
+      {
+        path: 'expiracao',
+        loadComponent: () => import('./features/expiracao/expiracao-page/expiracao-page').then((m) => m.ExpiracaoPage),
+        data: { titulo: 'expiracao.titulo' },
+      },
+      {
+        path: 'maya',
+        loadComponent: () => import('./features/maya/maya-page/maya-page').then((m) => m.MayaPage),
+        data: { titulo: 'maya.titulo' },
+      },
+      {
+        path: 'mala',
+        loadComponent: () => import('./features/mala/mala-page/mala-page').then((m) => m.MalaPage),
+        data: { titulo: 'mala.titulo' },
+      },
+      {
+        path: 'hub-conteudo',
+        loadComponent: () => import('./features/hub-conteudo/hub-conteudo-page/hub-conteudo-page').then((m) => m.HubConteudoPage),
+        data: { titulo: 'hub.titulo' },
+      },
+      {
+        path: 'filas',
+        loadComponent: () => import('./features/filas/filas-page/filas-page').then((m) => m.FilasPage),
+        data: { titulo: 'filas.titulo' },
+      },
+      {
+        path: 'saude',
+        loadComponent: () => import('./features/saude/saude-page/saude-page').then((m) => m.SaudePage),
+        data: { titulo: 'saude.titulo' },
+      },
+      {
+        path: 'ajustes',
+        loadComponent: () => import('./features/ajustes/ajustes-page/ajustes-page').then((m) => m.AjustesPage),
+        data: { titulo: 'ajustes.titulo' },
       },
     ],
   },

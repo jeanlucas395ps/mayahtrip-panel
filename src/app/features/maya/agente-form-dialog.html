@@ -1,0 +1,50 @@
+<div class="dialogo">
+  <h2 class="dialogo__titulo">{{ editando ? i18n.t('maya.formTituloEditar') : i18n.t('maya.formTituloNovo') }}</h2>
+
+  <form class="dialogo__formulario" [formGroup]="formulario" (ngSubmit)="confirmar()" novalidate>
+    <div class="linha">
+      <mt-form-field [rotulo]="i18n.t('maya.campoNome')" [obrigatorio]="true">
+        <input type="text" formControlName="name" />
+      </mt-form-field>
+      <mt-form-field [rotulo]="i18n.t('maya.campoConversa')" [obrigatorio]="true">
+        <input type="text" formControlName="conversationType" />
+      </mt-form-field>
+    </div>
+
+    <div class="linha">
+      <mt-form-field [rotulo]="i18n.t('maya.campoProvider')" [obrigatorio]="true">
+        <input type="text" formControlName="provider" />
+      </mt-form-field>
+      <mt-form-field [rotulo]="i18n.t('maya.campoModelo')" [obrigatorio]="true">
+        <input type="text" formControlName="modelName" />
+      </mt-form-field>
+      <mt-form-field [rotulo]="i18n.t('maya.campoFamilia')">
+        <select formControlName="family">
+          <option value="GPT-4">GPT-4</option>
+          <option value="GPT-5">GPT-5</option>
+        </select>
+      </mt-form-field>
+    </div>
+
+    <div class="linha">
+      <mt-form-field [rotulo]="i18n.t('maya.campoMaxTokens')">
+        <input type="number" formControlName="maxTokens" />
+      </mt-form-field>
+      <mt-form-field [rotulo]="i18n.t('maya.campoTemperatura')">
+        <input type="number" step="0.1" formControlName="temperature" />
+      </mt-form-field>
+      <mt-form-field [rotulo]="i18n.t('maya.campoOrdem')">
+        <input type="number" formControlName="sortOrder" />
+      </mt-form-field>
+    </div>
+
+    <mt-form-field [rotulo]="i18n.t('maya.campoPrompts')" [obrigatorio]="true">
+      <textarea formControlName="prompts" rows="6"></textarea>
+    </mt-form-field>
+
+    <div class="dialogo__acoes">
+      <mt-button variante="contorno" tipo="button" (click)="cancelar()">{{ i18n.t('comum.cancelar') }}</mt-button>
+      <mt-button tipo="submit">{{ i18n.t('comum.salvar') }}</mt-button>
+    </div>
+  </form>
+</div>

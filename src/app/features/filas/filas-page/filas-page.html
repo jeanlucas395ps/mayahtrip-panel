@@ -1,0 +1,51 @@
+<div class="pagina__topo">
+  <h1 class="pagina__titulo">{{ i18n.t('filas.titulo') }}</h1>
+  <p class="pagina__subtitulo">{{ i18n.t('filas.subtitulo') }}</p>
+</div>
+
+@if (carregando()) {
+  <div class="carregando"><mt-spinner [tamanho]="32" /></div>
+} @else if (estado(); as dados) {
+  <div class="filas">
+    @for (fila of filas; track fila) {
+      <mt-card class="fila">
+        <div class="fila__topo">
+          <h2>{{ fila }}</h2>
+          <span class="fila__worker">{{ i18n.t('filas.worker') }}: {{ dados.workers[fila] }}</span>
+        </div>
+
+        <div class="fila__metricas">
+          <div><strong>{{ dados[fila].pending }}</strong><span>{{ i18n.t('filas.pendentes') }}</span></div>
+          <div><strong>{{ dados[fila].processing }}</strong><span>{{ i18n.t('filas.processando') }}</span></div>
+          <div><strong>{{ dados[fila].failed }}</strong><span>{{ i18n.t('filas.falhos') }}</span></div>
+        </div>
+
+        <div class="fila__acoes">
+          <mt-button variante="contorno" (click)="limpar(fila, 'pending')">{{ i18n.t('filas.limparPendentes') }}</mt-button>
+          <mt-button variante="contorno" (click)="limpar(fila, 'processing')">{{ i18n.t('filas.limparProcessando') }}</mt-button>
+          <mt-button variante="contorno" (click)="reenviarFalhos(fila)">{{ i18n.t('filas.reenviarFalhos') }}</mt-button>
+          <mt-button variante="perigo" (click)="esvaziarFalhos(fila)">{{ i18n.t('filas.esvaziarFalhos') }}</mt-button>
+        </div>
+
+        @if (dados[fila].jobs.length) {
+          <ul class="fila__jobs">
+            @for (job of dados[fila].jobs; track job.id) {
+              <li>
+                <mt-badge [tom]="job.status === 'failed' ? 'erro' : job.status === 'processing' ? 'info' : 'neutro'">{{ job.status }}</mt-badge>
+                <span class="job__id">{{ job.id }}</span>
+                <span class="job__data">{{ job.createdAt | date: 'short' }}</span>
+                <mt-button variante="fantasma" (click)="reenviarJob(fila, job.id)">{{ i18n.t('filas.reenviar') }}</mt-button>
+                @if (fila === 'itinerary' && job.status !== 'failed') {
+                  <mt-button variante="fantasma" (click)="falharJob(job.id)">{{ i18n.t('filas.forcarFalha') }}</mt-button>
+                }
+                <mt-button variante="fantasma" (click)="excluirJob(fila, job.id)">{{ i18n.t('filas.excluir') }}</mt-button>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="fila__vazio">{{ i18n.t('filas.vazio') }}</p>
+        }
+      </mt-card>
+    }
+  </div>
+}

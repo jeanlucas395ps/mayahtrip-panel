@@ -80,12 +80,6 @@
   white-space: nowrap;
 }
 
-.item__selo {
-  font-size: 8px;
-  color: var(--mt-ardosia-clara);
-  line-height: 1;
-}
-
 /* Espelha o breakpoint de `app-shell.css` (barra lateral vira só ícones). */
 @media (max-width: 1024px) {
   .marca__subtitulo,
@@ -101,11 +95,5 @@
 
   .item {
     justify-content: center;
-  }
-
-  .item__selo {
-    position: absolute;
-    top: 6px;
-    right: 6px;
   }
 }

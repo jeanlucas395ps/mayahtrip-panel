@@ -1,0 +1,25 @@
+<div class="dialogo">
+  <h2 class="dialogo__titulo">{{ i18n.t('maya.sandboxTitulo') }} — {{ dados.agente.name }}</h2>
+  <p class="dialogo__aviso">{{ i18n.t('maya.sandboxAviso') }}</p>
+
+  <form [formGroup]="formulario" (ngSubmit)="perguntar()" novalidate>
+    <mt-form-field [rotulo]="i18n.t('maya.sandboxPergunta')" [obrigatorio]="true">
+      <textarea formControlName="question" rows="3"></textarea>
+    </mt-form-field>
+    <div class="dialogo__acoes">
+      <mt-button variante="contorno" tipo="button" (click)="fechar()">{{ i18n.t('comum.cancelar') }}</mt-button>
+      <mt-button tipo="submit" [carregando]="enviando()">{{ i18n.t('maya.sandboxEnviar') }}</mt-button>
+    </div>
+  </form>
+
+  @if (enviando()) {
+    <div class="carregando"><mt-spinner [tamanho]="24" /></div>
+  } @else if (erro()) {
+    <p class="erro">{{ erro() }}</p>
+  } @else if (resposta()) {
+    <div class="resposta">
+      <strong>{{ i18n.t('maya.sandboxResposta') }}</strong>
+      <p>{{ resposta() }}</p>
+    </div>
+  }
+</div>

@@ -1,0 +1,29 @@
+<div class="pagina__topo">
+  <div>
+    <h1 class="pagina__titulo">{{ i18n.t('denuncias.titulo') }}</h1>
+    <p class="pagina__subtitulo">{{ i18n.t('denuncias.subtitulo') }}</p>
+  </div>
+  <select [(ngModel)]="status" (ngModelChange)="carregar()">
+    <option value="pending">{{ i18n.t('denuncias.statusPending') }}</option>
+    <option value="reviewing">{{ i18n.t('denuncias.statusReviewing') }}</option>
+    <option value="resolved">{{ i18n.t('denuncias.statusResolved') }}</option>
+    <option value="dismissed">{{ i18n.t('denuncias.statusDismissed') }}</option>
+    <option value="">{{ i18n.t('usuarios.todos') }}</option>
+  </select>
+</div>
+
+<mt-card [semPadding]="true">
+  <mt-data-table [colunas]="colunas" [linhas]="denuncias()" [carregando]="carregando()" [tituloVazio]="i18n.t('denuncias.vazioTitulo')">
+    <ng-template #acoesLinha let-denuncia>
+      <div class="linha-acoes">
+        <mt-badge [tom]="tomDoStatus(denuncia.status)">{{ rotuloDoStatus(denuncia.status) }}</mt-badge>
+        @if (denuncia.status === 'pending') {
+          <mt-button variante="contorno" (click)="assumir(denuncia)">{{ i18n.t('denuncias.assumir') }}</mt-button>
+        }
+        @if (denuncia.status !== 'resolved' && denuncia.status !== 'dismissed') {
+          <mt-button (click)="julgar(denuncia)">{{ i18n.t('denuncias.julgar') }}</mt-button>
+        }
+      </div>
+    </ng-template>
+  </mt-data-table>
+</mt-card>

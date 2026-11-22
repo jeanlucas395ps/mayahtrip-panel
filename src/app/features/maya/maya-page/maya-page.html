@@ -1,0 +1,24 @@
+<div class="pagina__topo">
+  <div>
+    <h1 class="pagina__titulo">{{ i18n.t('maya.titulo') }}</h1>
+    <p class="pagina__subtitulo">{{ i18n.t('maya.subtitulo') }}</p>
+  </div>
+  <div class="pagina__acoes">
+    <mt-button variante="contorno" (click)="criarPadroes()">{{ i18n.t('maya.criarPadroes') }}</mt-button>
+    <mt-button (click)="abrirFormulario(null)">{{ i18n.t('maya.novoAgente') }}</mt-button>
+  </div>
+</div>
+
+<mt-card [semPadding]="true">
+  <mt-data-table [colunas]="colunas" [linhas]="agentes()" [carregando]="carregando()" [tituloVazio]="i18n.t('maya.vazioTitulo')">
+    <ng-template #acoesLinha let-agente>
+      <div class="linha-acoes">
+        <mt-badge [tom]="agente.isActive ? 'sucesso' : 'neutro'">{{ agente.isActive ? i18n.t('comum.ativo') : i18n.t('comum.inativo') }}</mt-badge>
+        <mt-button variante="fantasma" (click)="abrirSandbox(agente)">{{ i18n.t('maya.sandboxTitulo') }}</mt-button>
+        <mt-button variante="fantasma" (click)="abrirFormulario(agente)">{{ i18n.t('comum.editar') }}</mt-button>
+        <mt-button variante="contorno" (click)="alternarAtivo(agente)">{{ agente.isActive ? i18n.t('maya.desativar') : i18n.t('maya.ativar') }}</mt-button>
+        <mt-button variante="perigo" (click)="excluir(agente)">{{ i18n.t('maya.excluir') }}</mt-button>
+      </div>
+    </ng-template>
+  </mt-data-table>
+</mt-card>

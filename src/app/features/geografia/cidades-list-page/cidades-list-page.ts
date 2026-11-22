@@ -37,6 +37,11 @@ export class CidadesListPage implements OnInit {
   protected readonly colunas: ColunaTabela<Cidade>[] = [
     { chave: 'name', titulo: this.i18n.t('geo.colunaNome') },
     { chave: 'countryName', titulo: this.i18n.t('geo.colunaPais'), render: (c) => c.countryName ?? '—' },
+    {
+      chave: 'isRelevant',
+      titulo: this.i18n.t('geo.colunaRelevante'),
+      render: (c) => (c.isRelevant ? `#${c.relevantSort ?? 0}` : '—'),
+    },
   ];
 
   ngOnInit(): void {
@@ -71,5 +76,12 @@ export class CidadesListPage implements OnInit {
 
   urlCapa(cidade: Cidade): string | null {
     return cidade.coverStorageKey ? this.api.urlCapaCidade(cidade.id) : null;
+  }
+
+  /** Bandeira do país via ISO-2 (CDN flagcdn — cobre todos os países da seed). */
+  urlBandeira(cidade: Cidade): string | null {
+    const iso = cidade.countryIso2?.trim().toLowerCase();
+    if (!iso || !/^[a-z]{2}$/.test(iso)) return null;
+    return `https://flagcdn.com/w40/${iso}.png`;
   }
 }

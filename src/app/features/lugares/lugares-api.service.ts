@@ -4,7 +4,7 @@ import { API_ADMIN, API_PUBLICA } from '../../core/http/api-base';
 import type { PaginaDe } from '../geografia/geografia-api.service';
 
 export type StatusLugar = 'active' | 'archived';
-export type IdiomaCatalogo = 'pt-BR' | 'pt-PT' | 'en' | 'es';
+export type IdiomaCatalogo = 'pt-BR' | 'en' | 'es';
 
 export interface LugarResumo {
   id: string;

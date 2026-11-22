@@ -1,0 +1,78 @@
+<div class="filtros">
+  <select [value]="filtroStatus()" (change)="filtroStatus.set($any($event.target).value)">
+    <option value="">{{ i18n.t('hub.todosStatus') }}</option>
+    @for (status of statusDisponiveis; track status) {
+      <option [value]="status">{{ status }}</option>
+    }
+  </select>
+</div>
+
+<div class="layout">
+  <mt-card [semPadding]="true" class="lista">
+    <mt-data-table [colunas]="colunas" [linhas]="itensFiltrados" [carregando]="carregando()" [tituloVazio]="i18n.t('hub.vazioItens')" (linhaClicada)="abrir($event)">
+      <ng-template #acoesLinha let-item>
+        <mt-badge [tom]="tomDoStatus(item.status)">{{ item.status }}</mt-badge>
+      </ng-template>
+    </mt-data-table>
+  </mt-card>
+
+  @if (selecionado(); as item) {
+    <mt-card class="ficha">
+      <div class="ficha__topo">
+        <h2>{{ item.title }}</h2>
+        <button type="button" class="fechar" (click)="fechar()">×</button>
+      </div>
+      <a class="ficha__link" [href]="item.originalUrl" target="_blank" rel="noopener">{{ i18n.t('hub.abrirOriginal') }}</a>
+
+      <section class="ficha__secao">
+        <h3>{{ i18n.t('hub.colunaStatus') }}</h3>
+        <div class="status-botoes">
+          @for (status of statusDisponiveis; track status) {
+            <mt-button [variante]="status === item.status ? 'contorno' : 'fantasma'" (click)="mudarStatus(item, status)">{{ status }}</mt-button>
+          }
+        </div>
+      </section>
+
+      <section class="ficha__secao">
+        <h3>{{ i18n.t('hub.vincularLugar') }}</h3>
+        <form [formGroup]="formularioLugar" (ngSubmit)="vincularLugar(item)" novalidate class="linha-form">
+          <mt-form-field [rotulo]="i18n.t('hub.idDoLugar')" [obrigatorio]="true">
+            <input type="text" formControlName="placeId" />
+          </mt-form-field>
+          <mt-button variante="contorno" tipo="submit">{{ i18n.t('hub.vincular') }}</mt-button>
+        </form>
+      </section>
+
+      <section class="ficha__secao">
+        <h3>{{ i18n.t('hub.licenca') }}</h3>
+        <form [formGroup]="formularioLicenca" (ngSubmit)="salvarLicenca(item)" novalidate class="linha-form licenca-form">
+          <mt-form-field [rotulo]="i18n.t('hub.campoLicencaNome')" [obrigatorio]="true">
+            <input type="text" formControlName="licenseName" />
+          </mt-form-field>
+          <mt-form-field [rotulo]="i18n.t('hub.campoLicencaUrl')">
+            <input type="text" formControlName="licenseUrl" />
+          </mt-form-field>
+          <mt-form-field [rotulo]="i18n.t('hub.campoAtribuicao')">
+            <input type="text" formControlName="attribution" />
+          </mt-form-field>
+          <mt-button variante="contorno" tipo="submit">{{ i18n.t('hub.salvarLicenca') }}</mt-button>
+        </form>
+      </section>
+
+      <section class="ficha__secao">
+        <h3>{{ i18n.t('hub.revisaoEditorial') }}</h3>
+        @if (!revisao()) {
+          <mt-button variante="contorno" (click)="abrirRevisao(item)">{{ i18n.t('hub.abrirRevisao') }}</mt-button>
+        } @else {
+          <p class="aviso-revisao">{{ i18n.t('hub.revisaoAberta') }}</p>
+          <div class="status-botoes">
+            <mt-button (click)="decidir('approved')">{{ i18n.t('hub.decisaoAprovado') }}</mt-button>
+            <mt-button variante="contorno" (click)="decidir('edited')">{{ i18n.t('hub.decisaoEditado') }}</mt-button>
+            <mt-button variante="contorno" (click)="decidir('escalated')">{{ i18n.t('hub.decisaoEscalado') }}</mt-button>
+            <mt-button variante="perigo" (click)="decidir('rejected')">{{ i18n.t('hub.decisaoRejeitado') }}</mt-button>
+          </div>
+        }
+      </section>
+    </mt-card>
+  }
+</div>

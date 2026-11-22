@@ -21,11 +21,16 @@
 <mt-card [semPadding]="true">
   <mt-data-table [colunas]="colunas" [linhas]="paises()" [carregando]="carregando()" [tituloVazio]="i18n.t('geo.vazioPaisesTitulo')" (linhaClicada)="abrir($event)">
     <ng-template #capaLinha let-pais>
-      @if (urlCapa(pais); as url) {
-        <img class="capa" [src]="url" [alt]="pais.name" />
-      } @else {
-        <div class="capa capa--vazia">{{ i18n.t('geo.semCapa') }}</div>
-      }
+      <div class="capa-com-bandeira">
+        @if (urlBandeira(pais); as bandeira) {
+          <img class="bandeira" [src]="bandeira" [alt]="pais.iso2 || ''" width="28" height="20" loading="lazy" />
+        } @else {
+          <span class="bandeira bandeira--vazia">{{ (pais.iso2 || '—').toUpperCase() }}</span>
+        }
+        @if (urlCapa(pais); as url) {
+          <img class="capa" [src]="url" [alt]="pais.name" />
+        }
+      </div>
     </ng-template>
     <ng-template #acoesLinha let-pais>
       @if (pais.isPopular) {

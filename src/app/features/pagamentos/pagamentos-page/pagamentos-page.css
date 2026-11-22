@@ -1,0 +1,41 @@
+:host {
+  display: block;
+}
+
+.pagina__topo {
+  margin-bottom: var(--esp-20);
+}
+
+.pagina__titulo {
+  margin: 0;
+  font-size: var(--tipo-h1-tam);
+  font-weight: var(--tipo-h1-peso);
+  letter-spacing: var(--tipo-h1-tracking);
+  color: var(--cor-texto-primario);
+}
+
+.pagina__subtitulo {
+  margin: var(--esp-4) 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: var(--tipo-sm-tam);
+}
+
+.filtros {
+  margin-bottom: var(--esp-16);
+}
+
+.filtros form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-12);
+  align-items: center;
+}
+
+.filtros input {
+  height: 40px;
+  padding: 0 var(--esp-12);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  font-family: var(--fonte-corpo);
+  font-size: var(--tipo-sm-tam);
+}

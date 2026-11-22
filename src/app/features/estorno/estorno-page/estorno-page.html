@@ -1,0 +1,28 @@
+<div class="pagina__topo">
+  <h1 class="pagina__titulo">{{ i18n.t('estorno.titulo') }}</h1>
+  <p class="pagina__subtitulo">{{ i18n.t('estorno.subtitulo') }}</p>
+</div>
+
+<mt-card class="janelas">
+  <h2 class="janelas__titulo">{{ i18n.t('estorno.janelasTitulo') }}</h2>
+  <form class="janelas__formulario" [formGroup]="formularioJanelas" (ngSubmit)="salvarJanelas()" novalidate>
+    <mt-form-field [rotulo]="i18n.t('estorno.janelaTrial')">
+      <input type="number" formControlName="trialDays" />
+    </mt-form-field>
+    <mt-form-field [rotulo]="i18n.t('estorno.janelaDuplicada')">
+      <input type="number" formControlName="duplicateDays" />
+    </mt-form-field>
+    <mt-button tipo="submit">{{ i18n.t('comum.salvar') }}</mt-button>
+  </form>
+</mt-card>
+
+<mt-card [semPadding]="true">
+  <mt-data-table [colunas]="colunas" [linhas]="elegiveis()" [carregando]="carregando()" [tituloVazio]="i18n.t('estorno.vazioTitulo')">
+    <ng-template #acoesLinha let-item>
+      <div class="linha-acoes">
+        <mt-button variante="contorno" (click)="estornar(item, 'trial')">{{ i18n.t('estorno.motivoTrial') }}</mt-button>
+        <mt-button variante="perigo" (click)="estornar(item, 'duplicate_charge')">{{ i18n.t('estorno.motivoDuplicado') }}</mt-button>
+      </div>
+    </ng-template>
+  </mt-data-table>
+</mt-card>

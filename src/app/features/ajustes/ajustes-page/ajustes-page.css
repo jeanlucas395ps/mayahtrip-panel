@@ -1,0 +1,139 @@
+:host {
+  display: block;
+}
+
+.pagina__topo {
+  margin-bottom: var(--esp-20);
+}
+
+.pagina__titulo {
+  margin: 0;
+  font-size: var(--tipo-h1-tam);
+  font-weight: var(--tipo-h1-peso);
+  letter-spacing: var(--tipo-h1-tracking);
+  color: var(--cor-texto-primario);
+}
+
+.pagina__subtitulo {
+  margin: var(--esp-4) 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: var(--tipo-sm-tam);
+}
+
+.carregando {
+  display: flex;
+  justify-content: center;
+  padding: var(--esp-40);
+}
+
+.secao {
+  margin-bottom: var(--esp-16);
+}
+
+.secao__titulo {
+  margin: 0 0 var(--esp-16);
+  font-size: var(--tipo-h2-tam);
+  font-weight: var(--tipo-h2-peso);
+  color: var(--cor-texto-primario);
+}
+
+.parametros {
+  display: grid;
+  gap: var(--esp-12);
+}
+
+.parametro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--esp-16);
+  padding: var(--esp-10) 0;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.parametro:last-child {
+  border-bottom: 0;
+}
+
+.parametro label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.parametro__descricao {
+  font-size: var(--tipo-sm-tam);
+  font-weight: 600;
+  color: var(--cor-texto-primario);
+}
+
+.parametro input {
+  width: 140px;
+  height: 36px;
+  padding: 0 var(--esp-10);
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  font-family: var(--fonte-corpo);
+  font-size: var(--tipo-sm-tam);
+}
+
+.nova-flag {
+  display: flex;
+  align-items: end;
+  gap: var(--esp-14);
+  margin-bottom: var(--esp-20);
+  padding-bottom: var(--esp-20);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.nova-flag mt-form-field:first-of-type {
+  flex: 1;
+}
+
+.nova-flag mt-form-field:nth-of-type(2) {
+  flex: 2;
+}
+
+.aviso {
+  margin: 0;
+  font-size: var(--tipo-sm-tam);
+  color: var(--cor-texto-terciario);
+}
+
+.flags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--esp-8);
+}
+
+.flags li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-16);
+  padding: var(--esp-10) 0;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.flags li:last-child {
+  border-bottom: 0;
+}
+
+.flag__texto {
+  display: flex;
+  flex-direction: column;
+}
+
+.flag__texto strong {
+  font-family: monospace;
+  font-size: var(--tipo-sm-tam);
+  color: var(--cor-texto-primario);
+}
+
+.flag__texto span {
+  font-size: var(--tipo-xs-tam);
+  color: var(--cor-texto-secundario);
+}

@@ -1,0 +1,55 @@
+<div class="pagina__topo">
+  <h1 class="pagina__titulo">{{ i18n.t('ajustes.titulo') }}</h1>
+  <p class="pagina__subtitulo">{{ i18n.t('ajustes.subtitulo') }}</p>
+</div>
+
+@if (carregando()) {
+  <div class="carregando"><mt-spinner [tamanho]="32" /></div>
+} @else {
+  <mt-card class="secao">
+    <h2 class="secao__titulo">{{ i18n.t('ajustes.secaoParametros') }}</h2>
+    <div class="parametros">
+      @for (ajuste of ajustes(); track ajuste.key) {
+        <div class="parametro">
+          <label>
+            <span class="parametro__descricao">{{ ajuste.description }}</span>
+            <input type="number" [min]="ajuste.min" [max]="ajuste.max" [value]="valorDe(ajuste.key)" (input)="aoMudarValor(ajuste.key, $any($event.target).value)" />
+          </label>
+          <mt-button variante="contorno" (click)="salvarAjuste(ajuste)">{{ i18n.t('ajustes.salvar') }}</mt-button>
+        </div>
+      }
+    </div>
+  </mt-card>
+
+  <mt-card class="secao">
+    <h2 class="secao__titulo">{{ i18n.t('ajustes.secaoFlags') }}</h2>
+
+    <form class="nova-flag" [formGroup]="formularioFlag" (ngSubmit)="criarFlag()" novalidate>
+      <mt-form-field [rotulo]="i18n.t('ajustes.campoChave')" [obrigatorio]="true">
+        <input type="text" formControlName="flagKey" />
+      </mt-form-field>
+      <mt-form-field [rotulo]="i18n.t('ajustes.campoDescricao')">
+        <input type="text" formControlName="description" />
+      </mt-form-field>
+      <mt-button tipo="submit">{{ i18n.t('ajustes.criar') }}</mt-button>
+    </form>
+
+    @if (flags().length === 0) {
+      <p class="aviso">{{ i18n.t('ajustes.vazioFlags') }}</p>
+    } @else {
+      <ul class="flags">
+        @for (flag of flags(); track flag.id) {
+          <li>
+            <div class="flag__texto">
+              <strong>{{ flag.flagKey }}</strong>
+              @if (flag.description) {
+                <span>{{ flag.description }}</span>
+              }
+            </div>
+            <mt-toggle [ligado]="flag.isEnabled" (mudou)="alternarFlag(flag)" />
+          </li>
+        }
+      </ul>
+    }
+  </mt-card>
+}

@@ -1,0 +1,22 @@
+<div class="pagina__topo">
+  <h1 class="pagina__titulo">{{ i18n.t('pagamentos.titulo') }}</h1>
+  <p class="pagina__subtitulo">{{ i18n.t('pagamentos.subtitulo') }}</p>
+</div>
+
+<mt-card class="filtros">
+  <form [formGroup]="filtros" (ngSubmit)="carregar()" novalidate>
+    <input type="text" formControlName="status" [placeholder]="i18n.t('pagamentos.filtroStatus')" />
+    <input type="text" formControlName="email" [placeholder]="i18n.t('pagamentos.filtroEmail')" />
+    <input type="date" formControlName="from" [attr.aria-label]="i18n.t('pagamentos.filtroDe')" />
+    <input type="date" formControlName="to" [attr.aria-label]="i18n.t('pagamentos.filtroAte')" />
+    <mt-button tipo="submit" variante="contorno">{{ i18n.t('comum.buscar') }}</mt-button>
+  </form>
+</mt-card>
+
+<mt-card [semPadding]="true">
+  <mt-data-table [colunas]="colunas" [linhas]="pagamentos()" [carregando]="carregando()" [tituloVazio]="i18n.t('pagamentos.vazioTitulo')">
+    <ng-template #acoesLinha let-p>
+      <mt-badge [tom]="tomDoStatus(p.status)">{{ p.status }}</mt-badge>
+    </ng-template>
+  </mt-data-table>
+</mt-card>

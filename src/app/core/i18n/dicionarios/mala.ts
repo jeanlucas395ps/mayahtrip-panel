@@ -1,0 +1,47 @@
+import type { Locale } from '../locale.model';
+
+/** `PANEL/06-mala.md` (catálogo da mala de viagem). */
+export const DICIONARIO_MALA: Record<Locale, Record<string, string>> = {
+  'pt-BR': {
+    'mala.titulo': 'Catálogo da mala',
+    'mala.subtitulo': 'Categorias e itens sugeridos na checklist de viagem.',
+    'mala.itens': 'itens',
+    'mala.campoNome': 'Nome',
+    'mala.campoOrdem': 'Ordem',
+    'mala.campoAtiva': 'Categoria ativa',
+    'mala.campoDescricao': 'Descrição',
+    'mala.campoPadrao': 'Item padrão',
+    'mala.salvar': 'Salvar',
+    'mala.categoriaSalva': 'Categoria atualizada.',
+    'mala.itemSalvo': 'Item atualizado.',
+    'mala.vazioTitulo': 'Nenhuma categoria cadastrada',
+  },
+  en: {
+    'mala.titulo': 'Packing catalog',
+    'mala.subtitulo': 'Categories and suggested items in the trip checklist.',
+    'mala.itens': 'items',
+    'mala.campoNome': 'Name',
+    'mala.campoOrdem': 'Order',
+    'mala.campoAtiva': 'Active category',
+    'mala.campoDescricao': 'Description',
+    'mala.campoPadrao': 'Default item',
+    'mala.salvar': 'Save',
+    'mala.categoriaSalva': 'Category updated.',
+    'mala.itemSalvo': 'Item updated.',
+    'mala.vazioTitulo': 'No categories registered',
+  },
+  es: {
+    'mala.titulo': 'Catálogo de equipaje',
+    'mala.subtitulo': 'Categorías y artículos sugeridos en la checklist de viaje.',
+    'mala.itens': 'artículos',
+    'mala.campoNome': 'Nombre',
+    'mala.campoOrdem': 'Orden',
+    'mala.campoAtiva': 'Categoría activa',
+    'mala.campoDescricao': 'Descripción',
+    'mala.campoPadrao': 'Artículo predeterminado',
+    'mala.salvar': 'Guardar',
+    'mala.categoriaSalva': 'Categoría actualizada.',
+    'mala.itemSalvo': 'Artículo actualizado.',
+    'mala.vazioTitulo': 'No hay categorías registradas',
+  },
+};

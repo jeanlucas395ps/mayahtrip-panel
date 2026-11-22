@@ -1,0 +1,21 @@
+<div class="pagina__topo">
+  <div>
+    <h1 class="pagina__titulo">{{ i18n.t('planos.titulo') }}</h1>
+    <p class="pagina__subtitulo">{{ i18n.t('planos.subtitulo') }}</p>
+  </div>
+  <mt-button (click)="abrirFormulario(null)">{{ i18n.t('planos.novo') }}</mt-button>
+</div>
+
+<mt-card [semPadding]="true">
+  <mt-data-table [colunas]="colunas" [linhas]="planos()" [carregando]="carregando()" [tituloVazio]="i18n.t('planos.vazioTitulo')">
+    <ng-template #acoesLinha let-plano>
+      <div class="linha-acoes">
+        <mt-badge [tom]="plano.isActive ? 'sucesso' : 'neutro'">{{ plano.isActive ? i18n.t('comum.ativo') : i18n.t('comum.inativo') }}</mt-badge>
+        <mt-button variante="fantasma" (click)="abrirFormulario(plano)">{{ i18n.t('comum.editar') }}</mt-button>
+        <mt-button variante="contorno" [desabilitado]="!plano.temPrecoAtivo && !plano.isFree && !plano.isActive" (click)="alternarAtivo(plano)">
+          {{ plano.isActive ? i18n.t('planos.desativar') : i18n.t('planos.ativar') }}
+        </mt-button>
+      </div>
+    </ng-template>
+  </mt-data-table>
+</mt-card>

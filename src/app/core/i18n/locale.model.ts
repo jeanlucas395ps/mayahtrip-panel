@@ -1,11 +1,10 @@
-/** Os quatro idiomas da interface (ARCHITECTURE.md §3, Painel). Não criar outro. */
-export type Locale = 'pt-BR' | 'pt-PT' | 'en' | 'es';
+/** Os três idiomas da interface (ARCHITECTURE.md §3, Painel). Não criar outro. */
+export type Locale = 'pt-BR' | 'en' | 'es';
 
-export const LOCALES: readonly Locale[] = ['pt-BR', 'pt-PT', 'en', 'es'];
+export const LOCALES: readonly Locale[] = ['pt-BR', 'en', 'es'];
 
 export const ROTULO_LOCALE: Record<Locale, string> = {
   'pt-BR': 'Português (Brasil)',
-  'pt-PT': 'Português (Portugal)',
   en: 'English',
   es: 'Español',
 };

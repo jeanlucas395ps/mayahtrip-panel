@@ -1,0 +1,47 @@
+<div class="pagina__topo">
+  <h1 class="pagina__titulo">{{ i18n.t('mala.titulo') }}</h1>
+  <p class="pagina__subtitulo">{{ i18n.t('mala.subtitulo') }}</p>
+</div>
+
+@if (carregando()) {
+  <div class="carregando"><mt-spinner [tamanho]="32" /></div>
+} @else if (categorias.length === 0) {
+  <mt-empty-state [titulo]="i18n.t('mala.vazioTitulo')" />
+} @else {
+  <div class="categorias">
+    @for (categoria of categorias.controls; track categoria.controls.id.value) {
+      <mt-card [formGroup]="categoria" class="categoria">
+        <div class="categoria__cabecalho" (click)="alternarExpandida(categoria.controls.id.value)">
+          <button type="button" class="expandir">{{ expandidas().has(categoria.controls.id.value) ? '▾' : '▸' }}</button>
+          <input type="text" class="categoria__nome" formControlName="name" (click)="$event.stopPropagation()" />
+          <mt-badge [tom]="categoria.controls.isActive.value ? 'sucesso' : 'neutro'">
+            {{ categoria.controls.isActive.value ? i18n.t('comum.ativo') : i18n.t('comum.inativo') }}
+          </mt-badge>
+          <span class="categoria__contagem">{{ itensDe(categoria).length }} {{ i18n.t('mala.itens') }}</span>
+        </div>
+
+        @if (expandidas().has(categoria.controls.id.value)) {
+          <div class="categoria__corpo" (click)="$event.stopPropagation()">
+            <div class="categoria__campos">
+              <label>{{ i18n.t('mala.campoOrdem') }} <input type="number" formControlName="sortOrder" /></label>
+              <label class="check"><input type="checkbox" formControlName="isActive" /> {{ i18n.t('mala.campoAtiva') }}</label>
+              <mt-button variante="contorno" (click)="salvarCategoria(categoria)">{{ i18n.t('mala.salvar') }}</mt-button>
+            </div>
+
+            <ul class="itens">
+              @for (item of itensDe(categoria).controls; track item.controls.id.value) {
+                <li [formGroup]="item">
+                  <input type="text" formControlName="name" class="item__nome" />
+                  <input type="text" formControlName="description" class="item__descricao" [placeholder]="i18n.t('mala.campoDescricao')" />
+                  <input type="number" formControlName="sortOrder" class="item__ordem" />
+                  <label class="check"><input type="checkbox" formControlName="isDefault" /> {{ i18n.t('mala.campoPadrao') }}</label>
+                  <mt-button variante="fantasma" (click)="salvarItem(categoria.controls.id.value, item)">{{ i18n.t('mala.salvar') }}</mt-button>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </mt-card>
+    }
+  </div>
+}

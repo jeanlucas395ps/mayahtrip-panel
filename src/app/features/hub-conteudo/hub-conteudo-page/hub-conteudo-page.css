@@ -1,0 +1,45 @@
+:host {
+  display: block;
+}
+
+.pagina__topo {
+  margin-bottom: var(--esp-20);
+}
+
+.pagina__titulo {
+  margin: 0;
+  font-size: var(--tipo-h1-tam);
+  font-weight: var(--tipo-h1-peso);
+  letter-spacing: var(--tipo-h1-tracking);
+  color: var(--cor-texto-primario);
+}
+
+.pagina__subtitulo {
+  margin: var(--esp-4) 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: var(--tipo-sm-tam);
+}
+
+.abas {
+  display: flex;
+  gap: var(--esp-8);
+  margin-bottom: var(--esp-16);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.abas button {
+  border: 0;
+  background: transparent;
+  padding: var(--esp-10) var(--esp-4);
+  font-size: var(--tipo-sm-tam);
+  font-weight: 700;
+  color: var(--cor-texto-secundario);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-right: var(--esp-16);
+}
+
+.abas button.ativa {
+  color: var(--cor-acao);
+  border-bottom-color: var(--cor-acao);
+}

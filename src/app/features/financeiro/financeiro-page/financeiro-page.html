@@ -1,0 +1,49 @@
+<div class="pagina__topo">
+  <div>
+    <h1 class="pagina__titulo">{{ i18n.t('financeiro.titulo') }}</h1>
+    <p class="pagina__subtitulo">{{ i18n.t('financeiro.subtitulo') }}</p>
+  </div>
+  <label class="campo-ano">
+    <span>{{ i18n.t('financeiro.ano') }}</span>
+    <input type="number" [ngModel]="ano()" (ngModelChange)="ano.set($event)" (change)="carregar()" />
+  </label>
+</div>
+
+@if (carregando()) {
+  <div class="carregando"><mt-spinner [tamanho]="32" /></div>
+} @else if (painel(); as dados) {
+  <div class="grade-moedas">
+    @for (moeda of dados.currencies; track moeda.currency) {
+      <mt-card class="cartao-moeda">
+        <h2 class="cartao-moeda__titulo">{{ moeda.currency }}</h2>
+        <dl>
+          <div><dt>{{ i18n.t('financeiro.pago') }}</dt><dd>{{ moeda.paid | number: '1.2-2' }}</dd></div>
+          <div><dt>{{ i18n.t('financeiro.pendente') }}</dt><dd>{{ moeda.pending | number: '1.2-2' }}</dd></div>
+          <div><dt>{{ i18n.t('financeiro.estornado') }}</dt><dd>{{ moeda.refunded | number: '1.2-2' }}</dd></div>
+          <div class="destaque"><dt>{{ i18n.t('financeiro.liquido') }}</dt><dd>{{ moeda.net | number: '1.2-2' }}</dd></div>
+        </dl>
+      </mt-card>
+    }
+  </div>
+
+  <mt-card class="secao">
+    <h2 class="secao__titulo">{{ i18n.t('financeiro.assinaturas') }}</h2>
+    <div class="assinaturas">
+      @for (item of dados.subscriptions; track item.status) {
+        <div class="assinatura-item">
+          <strong>{{ item.total }}</strong>
+          <span>{{ rotuloDoStatus(item.status) }}</span>
+        </div>
+      }
+    </div>
+  </mt-card>
+
+  <mt-card class="secao">
+    <h2 class="secao__titulo">{{ i18n.t('financeiro.graficoMensal') }}</h2>
+    @if (serieMensal().length) {
+      <ngx-charts-line-chart class="grafico" [results]="serieMensal()" [scheme]="esquema" [xAxis]="true" [yAxis]="true" [autoScale]="true" [roundDomains]="true" />
+    } @else {
+      <p class="vazio">{{ i18n.t('financeiro.semDados') }}</p>
+    }
+  </mt-card>
+}

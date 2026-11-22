@@ -4,8 +4,6 @@ export interface ItemNav {
   rotuloChave: string;
   rota: string;
   icone: NomeIcone;
-  /** `false` enquanto a tela ainda vive só no painel clássico (`/legado`). */
-  implementado: boolean;
 }
 
 export interface GrupoNav {
@@ -13,57 +11,55 @@ export interface GrupoNav {
   itens: ItemNav[];
 }
 
-/** Espelha `GRUPOS` do painel legado (`legacy/navegacao.ts`) — mesma ordem e
- * agrupamento, migrando item por item conforme `plan/reconstrucao-painel-plan.md`. */
 export const NAV: readonly GrupoNav[] = [
   {
     tituloChave: 'shell.grupoPrincipal',
     itens: [
-      { rotuloChave: 'shell.navInicio', rota: '/inicio', icone: 'inicio', implementado: true },
-      { rotuloChave: 'shell.navAdministradores', rota: '/administradores', icone: 'escudo', implementado: true },
-      { rotuloChave: 'shell.navSaude', rota: '/legado', icone: 'pulso', implementado: false },
+      { rotuloChave: 'shell.navInicio', rota: '/inicio', icone: 'inicio' },
+      { rotuloChave: 'shell.navAdministradores', rota: '/administradores', icone: 'escudo' },
+      { rotuloChave: 'shell.navSaude', rota: '/saude', icone: 'pulso' },
     ],
   },
   {
     tituloChave: 'shell.grupoViagens',
     itens: [
-      { rotuloChave: 'shell.navViagens', rota: '/viagens', icone: 'mala', implementado: true },
-      { rotuloChave: 'shell.navUsuarios', rota: '/usuarios', icone: 'usuario', implementado: true },
-      { rotuloChave: 'shell.navPro', rota: '/legado', icone: 'estrela', implementado: false },
-      { rotuloChave: 'shell.navLugares', rota: '/lugares', icone: 'pino', implementado: true },
-      { rotuloChave: 'shell.navLugaresRelevantes', rota: '/lugares-relevantes', icone: 'estrela', implementado: true },
-      { rotuloChave: 'shell.navGeografia', rota: '/geografia/paises', icone: 'globo', implementado: true },
-      { rotuloChave: 'shell.navPublicacoes', rota: '/legado', icone: 'imagem', implementado: false },
-      { rotuloChave: 'shell.navDenuncias', rota: '/legado', icone: 'bandeira', implementado: false },
+      { rotuloChave: 'shell.navViagens', rota: '/viagens', icone: 'mala' },
+      { rotuloChave: 'shell.navUsuarios', rota: '/usuarios', icone: 'usuario' },
+      { rotuloChave: 'shell.navPro', rota: '/pro-promocional', icone: 'estrela' },
+      { rotuloChave: 'shell.navLugares', rota: '/lugares', icone: 'pino' },
+      { rotuloChave: 'shell.navLugaresRelevantes', rota: '/lugares-relevantes', icone: 'estrela' },
+      { rotuloChave: 'shell.navGeografia', rota: '/geografia/paises', icone: 'globo' },
+      { rotuloChave: 'shell.navPublicacoes', rota: '/publicacoes', icone: 'imagem' },
+      { rotuloChave: 'shell.navDenuncias', rota: '/denuncias', icone: 'bandeira' },
     ],
   },
   {
     tituloChave: 'shell.grupoConteudo',
     itens: [
-      { rotuloChave: 'shell.navMaya', rota: '/legado', icone: 'conversa', implementado: false },
-      { rotuloChave: 'shell.navMala', rota: '/legado', icone: 'bolsa', implementado: false },
-      { rotuloChave: 'shell.navHub', rota: '/legado', icone: 'camadas', implementado: false },
+      { rotuloChave: 'shell.navMaya', rota: '/maya', icone: 'conversa' },
+      { rotuloChave: 'shell.navMala', rota: '/mala', icone: 'bolsa' },
+      { rotuloChave: 'shell.navHub', rota: '/hub-conteudo', icone: 'camadas' },
     ],
   },
   {
     tituloChave: 'shell.grupoPagamentos',
     itens: [
-      { rotuloChave: 'shell.navFinanceiro', rota: '/legado', icone: 'grafico', implementado: false },
-      { rotuloChave: 'shell.navPlanos', rota: '/legado', icone: 'etiqueta', implementado: false },
-      { rotuloChave: 'shell.navCupons', rota: '/legado', icone: 'ticket', implementado: false },
-      { rotuloChave: 'shell.navPagamentos', rota: '/legado', icone: 'cartao', implementado: false },
-      { rotuloChave: 'shell.navAssinaturas', rota: '/legado', icone: 'repetir', implementado: false },
-      { rotuloChave: 'shell.navEstorno', rota: '/legado', icone: 'desfazer', implementado: false },
-      { rotuloChave: 'shell.navMetodos', rota: '/legado', icone: 'carteira', implementado: false },
-      { rotuloChave: 'shell.navLogs', rota: '/legado', icone: 'lista', implementado: false },
-      { rotuloChave: 'shell.navExpiracao', rota: '/legado', icone: 'relogio', implementado: false },
+      { rotuloChave: 'shell.navFinanceiro', rota: '/financeiro', icone: 'grafico' },
+      { rotuloChave: 'shell.navPlanos', rota: '/planos', icone: 'etiqueta' },
+      { rotuloChave: 'shell.navCupons', rota: '/cupons', icone: 'ticket' },
+      { rotuloChave: 'shell.navPagamentos', rota: '/pagamentos', icone: 'cartao' },
+      { rotuloChave: 'shell.navAssinaturas', rota: '/assinaturas', icone: 'repetir' },
+      { rotuloChave: 'shell.navEstorno', rota: '/estorno', icone: 'desfazer' },
+      { rotuloChave: 'shell.navMetodos', rota: '/metodos-pagamento', icone: 'carteira' },
+      { rotuloChave: 'shell.navLogs', rota: '/logs-asaas', icone: 'lista' },
+      { rotuloChave: 'shell.navExpiracao', rota: '/expiracao', icone: 'relogio' },
     ],
   },
   {
     tituloChave: 'shell.grupoSistema',
     itens: [
-      { rotuloChave: 'shell.navFilas', rota: '/legado', icone: 'camadas', implementado: false },
-      { rotuloChave: 'shell.navAjustes', rota: '/legado', icone: 'controles', implementado: false },
+      { rotuloChave: 'shell.navFilas', rota: '/filas', icone: 'camadas' },
+      { rotuloChave: 'shell.navAjustes', rota: '/ajustes', icone: 'controles' },
     ],
   },
 ] as const;

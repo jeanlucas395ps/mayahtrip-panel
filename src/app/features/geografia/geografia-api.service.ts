@@ -33,11 +33,14 @@ export interface Cidade {
   name: string;
   countryId: string;
   countryName: string | null;
+  countryIso2?: string | null;
   latitude: number | null;
   longitude: number | null;
   coverStorageKey: string | null;
   isPopular: boolean;
   popularSort: number;
+  isRelevant?: boolean;
+  relevantSort?: number;
 }
 
 export interface CorpoCidade {
@@ -47,12 +50,15 @@ export interface CorpoCidade {
   longitude?: number;
   isPopular?: boolean;
   popularSort?: number;
+  isRelevant?: boolean;
+  relevantSort?: number;
 }
 
 export interface CidadeResumo {
   id: string;
   name: string;
   countryName: string | null;
+  countryIso2?: string | null;
 }
 
 /**

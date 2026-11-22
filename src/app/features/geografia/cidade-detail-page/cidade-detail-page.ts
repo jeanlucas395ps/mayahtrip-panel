@@ -4,6 +4,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslationService } from '../../../core/i18n/translation.service';
 import { mensagemDoErro } from '../../../core/http/erro';
+import { Badge } from '../../../ui/badge/badge';
 import { Button } from '../../../ui/button/button';
 import { Card } from '../../../ui/card/card';
 import { EmptyState } from '../../../ui/empty-state/empty-state';
@@ -14,7 +15,7 @@ import { GeografiaCacheService } from '../geografia-cache.service';
 
 @Component({
   selector: 'app-cidade-detail-page',
-  imports: [ReactiveFormsModule, RouterLink, Card, Button, FormField, EmptyState],
+  imports: [ReactiveFormsModule, RouterLink, Card, Button, FormField, EmptyState, Badge],
   templateUrl: './cidade-detail-page.html',
   styleUrl: './cidade-detail-page.css',
 })
@@ -44,6 +45,8 @@ export class CidadeDetailPage implements OnInit {
     longitude: [0],
     isPopular: [false],
     popularSort: [0],
+    isRelevant: [false],
+    relevantSort: [0],
   });
 
   ngOnInit(): void {
@@ -58,8 +61,10 @@ export class CidadeDetailPage implements OnInit {
       name: registrada.name,
       latitude: registrada.latitude ?? 0,
       longitude: registrada.longitude ?? 0,
-      isPopular: registrada.isPopular,
-      popularSort: registrada.popularSort,
+      isPopular: registrada.isPopular ?? false,
+      popularSort: registrada.popularSort ?? 0,
+      isRelevant: registrada.isRelevant ?? false,
+      relevantSort: registrada.relevantSort ?? 0,
     });
     if (registrada.countryName) this.paisEscolhido.set({ id: registrada.countryId, name: registrada.countryName });
   }
@@ -90,7 +95,16 @@ export class CidadeDetailPage implements OnInit {
       return;
     }
     const valores = this.formulario.getRawValue();
-    const corpo = { name: valores.name, countryId: pais.id, latitude: valores.latitude, longitude: valores.longitude, isPopular: valores.isPopular, popularSort: valores.popularSort };
+    const corpo = {
+      name: valores.name,
+      countryId: pais.id,
+      latitude: valores.latitude,
+      longitude: valores.longitude,
+      isPopular: valores.isPopular,
+      popularSort: valores.popularSort,
+      isRelevant: valores.isRelevant,
+      relevantSort: valores.relevantSort,
+    };
     const pedido = this.ehNovo ? this.api.criarCidade(corpo) : this.api.editarCidade(this.id, corpo);
     pedido.subscribe({
       next: (gravada) => {

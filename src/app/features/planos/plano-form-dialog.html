@@ -1,0 +1,64 @@
+<div class="dialogo">
+  <h2 class="dialogo__titulo">{{ editando ? i18n.t('planos.formTituloEditar') : i18n.t('planos.formTituloNovo') }}</h2>
+
+  <form class="dialogo__formulario" [formGroup]="formulario" (ngSubmit)="confirmar()" novalidate>
+    <div class="linha">
+      <mt-form-field [rotulo]="i18n.t('planos.campoCodigo')" [obrigatorio]="true">
+        <input type="text" formControlName="code" />
+      </mt-form-field>
+      <mt-form-field [rotulo]="i18n.t('planos.campoNome')" [obrigatorio]="true">
+        <input type="text" formControlName="name" />
+      </mt-form-field>
+    </div>
+
+    <mt-form-field [rotulo]="i18n.t('planos.campoDescricao')">
+      <textarea formControlName="description"></textarea>
+    </mt-form-field>
+
+    <label class="check">
+      <input type="checkbox" formControlName="isFree" />
+      {{ i18n.t('planos.campoGratuito') }}
+    </label>
+
+    @if (!formulario.controls.isFree.value) {
+      <div class="linha">
+        <mt-form-field [rotulo]="i18n.t('planos.campoMoeda')">
+          <input type="text" formControlName="currency" maxlength="3" />
+        </mt-form-field>
+        <mt-form-field [rotulo]="i18n.t('planos.campoCiclo')">
+          <select formControlName="billingPeriod">
+            <option value="monthly">{{ i18n.t('planos.cicloMensal') }}</option>
+            <option value="yearly">{{ i18n.t('planos.cicloAnual') }}</option>
+          </select>
+        </mt-form-field>
+      </div>
+      <div class="linha">
+        <mt-form-field [rotulo]="i18n.t('planos.campoValor')">
+          <input type="number" formControlName="amount" step="0.01" />
+        </mt-form-field>
+        <mt-form-field [rotulo]="i18n.t('planos.campoDuracaoDias')">
+          <input type="number" formControlName="durationDays" />
+        </mt-form-field>
+      </div>
+    }
+
+    <div class="features">
+      <div class="features__cabecalho">
+        <span>{{ i18n.t('planos.features') }}</span>
+        <button type="button" (click)="adicionarFeature()">{{ i18n.t('planos.adicionarFeature') }}</button>
+      </div>
+      @for (grupo of formulario.controls.features.controls; track $index) {
+        <div class="linha-feature" [formGroup]="grupo">
+          <input type="text" formControlName="key" [placeholder]="i18n.t('planos.campoFeatureChave')" />
+          <input type="text" formControlName="value" [placeholder]="i18n.t('planos.campoFeatureValor')" />
+          <button type="button" class="remover" (click)="removerFeature($index)">×</button>
+        </div>
+      }
+    </div>
+
+    <div class="dialogo__acoes">
+      <mt-button variante="contorno" tipo="button" (click)="cancelar()">{{ i18n.t('comum.cancelar') }}</mt-button>
+      <mt-button tipo="submit">{{ i18n.t('comum.salvar') }}</mt-button>
+    </div>
+  </form>
+</div>
