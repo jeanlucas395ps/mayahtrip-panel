@@ -3,8 +3,13 @@
   <p class="pagina__subtitulo">{{ i18n.t('filas.subtitulo') }}</p>
 </div>
 
-@if (carregando()) {
+@if (carregando() && !estado()) {
   <div class="carregando"><mt-spinner [tamanho]="32" /></div>
+} @else if (erro() && !estado()) {
+  <mt-card class="erro-card">
+    <p>{{ erro() }}</p>
+    <mt-button variante="contorno" (click)="carregar()">{{ i18n.t('comum.tentarNovamente') }}</mt-button>
+  </mt-card>
 } @else if (estado(); as dados) {
   <div class="filas">
     @for (fila of filas; track fila) {

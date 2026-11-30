@@ -31,6 +31,16 @@
   padding: var(--esp-40);
 }
 
+.erro-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-14);
+  padding: var(--esp-40);
+  text-align: center;
+  color: var(--cor-texto-secundario);
+}
+
 .secao {
   margin-bottom: var(--esp-16);
 }
@@ -76,23 +86,21 @@
   color: var(--cor-texto-terciario);
 }
 
-.host {
+.gauges {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--esp-24);
 }
 
-.host div {
+.gauge {
   display: flex;
   flex-direction: column;
+  align-items: center;
 }
 
-.host strong {
-  font-size: 24px;
-  font-weight: 800;
-  color: var(--cor-texto-primario);
-}
-
-.host span {
-  font-size: var(--tipo-xs-tam);
+.gauge__rotulo {
+  margin-top: var(--esp-4);
+  font-size: var(--tipo-sm-tam);
+  font-weight: 700;
   color: var(--cor-texto-secundario);
 }

@@ -19,7 +19,7 @@
 </mt-card>
 
 <mt-card [semPadding]="true">
-  <mt-data-table [colunas]="colunas" [linhas]="lugares()" [carregando]="carregando()" [tituloVazio]="i18n.t('lugares.vazioTitulo')" (linhaClicada)="abrir($event)">
+  <mt-data-table [colunas]="colunas" [linhas]="lugares()" [carregando]="carregando()" [tituloVazio]="i18n.t('lugares.vazioTitulo')" iconeVazio="pino" [clicavel]="true" (linhaClicada)="abrir($event)">
     <ng-template #acoesLinha let-lugar>
       <mt-badge [tom]="tomDoStatus(lugar.status)">{{ rotuloDoStatus(lugar.status) }}</mt-badge>
     </ng-template>

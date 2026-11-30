@@ -6,38 +6,128 @@
 .pagina {
   min-height: 100vh;
   display: grid;
-  place-items: center;
+  grid-template-columns: 1.1fr 1fr;
+}
+
+/* ---------- Lado da marca (modo Persuade — DESIGN.md: fundo de login não muda com o tema) ---------- */
+
+.heroi {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--esp-40);
+  background:
+    radial-gradient(120% 90% at 85% 0%, rgba(43, 32, 127, 0.55), transparent 55%),
+    var(--mt-noite-splash);
+  color: var(--mt-branco);
+}
+
+.heroi__marca {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  background: var(--mt-branco);
+  border-radius: var(--raio-pilula);
+  padding: 12px 22px;
+}
+
+.heroi__marca img {
+  height: 28px;
+  width: auto;
+  display: block;
+}
+
+.heroi__slogan {
+  margin: var(--esp-32) 0 var(--esp-14);
+  font-family: var(--fonte-display);
+  font-weight: 400;
+  font-size: 46px;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.heroi__slogan em {
+  font-style: italic;
+  color: var(--mt-lima);
+}
+
+.heroi__texto {
+  margin: 0;
+  max-width: 38ch;
+  font-size: var(--tipo-corpo-tam);
+  line-height: var(--tipo-corpo-altura);
+  color: var(--mt-lavanda-texto);
+}
+
+.heroi__rota {
+  width: 100%;
+  height: auto;
+  margin-top: var(--esp-32);
+}
+
+.heroi__estrela {
+  fill: var(--mt-branco);
+  opacity: 0.4;
+}
+
+.heroi__tracado {
+  stroke: var(--mt-lavanda-texto);
+  stroke-width: 2;
+  stroke-dasharray: 6 7;
+  stroke-dashoffset: 500;
+  animation: tracar-rota 1.4s var(--easing-padrao) 0.2s forwards;
+}
+
+.heroi__pino circle:first-child {
+  fill: var(--cor-acao-fundo-suave);
+  stroke: var(--mt-lavanda-texto);
+  stroke-width: 1.5;
+}
+
+.heroi__pino--proximo circle:first-child {
+  fill: var(--mt-lima);
+  stroke: var(--mt-lima);
+}
+
+@keyframes tracar-rota {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroi__tracado {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- Lado do formulário (modo Operate) ---------- */
+
+.entrada {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: var(--esp-24);
-  background: radial-gradient(circle at top, var(--mt-lavanda) 0%, transparent 46%), var(--cor-fundo-pagina);
+  background: var(--cor-fundo-pagina);
 }
 
-.cartao {
-  width: min(440px, 100%);
-  background: var(--cor-superficie);
-  border-radius: var(--raio-folha);
-  padding: var(--esp-40) var(--esp-32) var(--esp-32);
-  box-shadow: var(--sombra-flutuante);
+.entrada__corpo {
+  width: min(380px, 100%);
 }
 
-.cartao__kicker {
-  margin: 0 0 var(--esp-10);
-  font-size: var(--tipo-kicker-tam);
-  font-weight: var(--tipo-kicker-peso);
-  letter-spacing: var(--tipo-kicker-tracking);
-  text-transform: uppercase;
-  color: var(--cor-acao);
-}
-
-.cartao__titulo {
+.entrada__titulo {
   margin: 0;
   font-family: var(--fonte-display);
   font-weight: 400;
-  font-size: 56px;
+  font-size: 44px;
   line-height: 1;
   color: var(--cor-texto-primario);
 }
 
-.cartao__subtitulo {
+.entrada__subtitulo {
   margin: var(--esp-14) 0 var(--esp-24);
   color: var(--cor-texto-secundario);
   font-size: var(--tipo-sm-tam);
@@ -51,24 +141,44 @@
 
 .formulario__erro {
   margin: calc(var(--esp-8) * -1) 0 0;
-  color: var(--mt-erro);
+  color: var(--cor-erro-texto);
   font-size: var(--tipo-sm-tam);
   font-weight: 600;
 }
 
-.cartao__rodape {
+.entrada__rodape {
   margin: var(--esp-20) 0 0;
   text-align: center;
   font-size: var(--tipo-xs-tam);
   color: var(--cor-texto-terciario);
 }
 
-@media (max-width: 420px) {
-  .cartao {
-    padding: var(--esp-32) var(--esp-20) var(--esp-24);
+@media (max-width: 860px) {
+  .pagina {
+    grid-template-columns: 1fr;
   }
 
-  .cartao__titulo {
-    font-size: 42px;
+  .heroi {
+    padding: var(--esp-32) var(--esp-24);
+  }
+
+  .heroi__slogan {
+    margin-top: var(--esp-20);
+    font-size: 36px;
+  }
+
+  .heroi__rota {
+    margin-top: var(--esp-20);
+    max-height: 140px;
+  }
+}
+
+@media (max-width: 420px) {
+  .heroi__rota {
+    display: none;
+  }
+
+  .entrada__titulo {
+    font-size: 36px;
   }
 }

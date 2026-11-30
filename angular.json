@@ -33,7 +33,10 @@
           "builder": "@angular/build:unit-test",
           "options": {
             "tsConfig": "tsconfig.spec.json",
-            "buildTarget": "::development"
+            "buildTarget": "::development",
+            "coverage": true,
+            "coverageReporters": ["text", "text-summary"],
+            "coverageInclude": ["src/app/**/*.ts"]
           }
         }
       }

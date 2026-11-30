@@ -17,6 +17,8 @@
           </label>
           <mt-button variante="contorno" (click)="salvarAjuste(ajuste)">{{ i18n.t('ajustes.salvar') }}</mt-button>
         </div>
+      } @empty {
+        <p class="aviso">{{ i18n.t('ajustes.vazioParametros') }}</p>
       }
     </div>
   </mt-card>

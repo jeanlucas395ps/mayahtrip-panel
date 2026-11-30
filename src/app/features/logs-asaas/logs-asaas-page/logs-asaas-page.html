@@ -10,7 +10,7 @@
 
 @if (aba() === 'logs') {
   <mt-card [semPadding]="true">
-    <mt-data-table [colunas]="colunasLogs" [linhas]="logs()" [carregando]="carregando()" [tituloVazio]="i18n.t('logs.vazioLogs')">
+    <mt-data-table [colunas]="colunasLogs" [linhas]="logs()" [carregando]="carregando()" [tituloVazio]="i18n.t('logs.vazioLogs')" iconeVazio="lista">
       <ng-template #acoesLinha let-item>
         <mt-badge [tom]="tomDoStatus(item.status)">{{ item.status }}</mt-badge>
       </ng-template>
@@ -18,6 +18,6 @@
   </mt-card>
 } @else {
   <mt-card [semPadding]="true">
-    <mt-data-table [colunas]="colunasEventos" [linhas]="eventos()" [tituloVazio]="i18n.t('logs.vazioEventos')" />
+    <mt-data-table [colunas]="colunasEventos" [linhas]="eventos()" [tituloVazio]="i18n.t('logs.vazioEventos')" iconeVazio="lista" />
   </mt-card>
 }

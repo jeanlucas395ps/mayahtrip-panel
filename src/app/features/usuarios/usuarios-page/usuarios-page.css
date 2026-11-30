@@ -59,7 +59,7 @@
 .sobreposicao {
   position: fixed;
   inset: 0;
-  background: rgba(21, 18, 46, 0.35);
+  background: rgba(28, 27, 25, 0.35);
   z-index: var(--z-overlay);
 }
 

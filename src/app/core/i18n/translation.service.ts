@@ -76,7 +76,7 @@ function mesclar(dicionarios: Dicionario[]): Record<Locale, Record<string, strin
 const TEXTOS = mesclar(DICIONARIOS);
 
 /**
- * Tradução do painel novo (4 idiomas — `ARCHITECTURE.md` §3). Cada feature
+ * Tradução do painel novo (3 idiomas — `ARCHITECTURE.md` §3). Cada feature
  * ganha seu próprio arquivo em `dicionarios/` em vez de um dicionário único
  * gigante; este serviço só junta tudo e resolve pelo idioma ativo no store.
  */

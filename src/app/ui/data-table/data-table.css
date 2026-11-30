@@ -38,13 +38,18 @@
   vertical-align: middle;
 }
 
-.tabela tbody tr {
-  transition: background-color var(--duracao-rapida) var(--easing-padrao);
+.tabela__linha--clicavel {
+  transition: background-color var(--duracao-rapida) var(--easing-saida);
   cursor: pointer;
 }
 
-.tabela tbody tr:hover {
+.tabela__linha--clicavel:hover {
   background: var(--cor-fundo-pagina);
+}
+
+.tabela__linha--clicavel:focus-visible {
+  outline: 2px solid var(--cor-borda-foco);
+  outline-offset: -2px;
 }
 
 .tabela tbody tr:last-child td {

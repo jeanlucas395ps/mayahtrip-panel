@@ -20,6 +20,18 @@
   font-size: var(--tipo-sm-tam);
 }
 
+.grade-totais {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--esp-16);
+}
+
+.kpis__nota {
+  margin: var(--esp-4) 0 var(--esp-16);
+  font-size: var(--tipo-xs-tam);
+  color: var(--cor-texto-terciario);
+}
+
 .filtros {
   margin-bottom: var(--esp-16);
 }

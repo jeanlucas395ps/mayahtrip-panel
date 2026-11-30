@@ -9,7 +9,7 @@
 
 <div class="layout">
   <mt-card [semPadding]="true" class="lista">
-    <mt-data-table [colunas]="colunas" [linhas]="itensFiltrados" [carregando]="carregando()" [tituloVazio]="i18n.t('hub.vazioItens')" (linhaClicada)="abrir($event)">
+    <mt-data-table [colunas]="colunas" [linhas]="itensFiltrados" [carregando]="carregando()" [tituloVazio]="i18n.t('hub.vazioItens')" iconeVazio="camadas" [clicavel]="true" (linhaClicada)="abrir($event)">
       <ng-template #acoesLinha let-item>
         <mt-badge [tom]="tomDoStatus(item.status)">{{ item.status }}</mt-badge>
       </ng-template>
@@ -20,7 +20,7 @@
     <mt-card class="ficha">
       <div class="ficha__topo">
         <h2>{{ item.title }}</h2>
-        <button type="button" class="fechar" (click)="fechar()">×</button>
+        <button type="button" class="fechar" (click)="fechar()"><mt-icon nome="fechar" [tamanho]="14" /></button>
       </div>
       <a class="ficha__link" [href]="item.originalUrl" target="_blank" rel="noopener">{{ i18n.t('hub.abrirOriginal') }}</a>
 

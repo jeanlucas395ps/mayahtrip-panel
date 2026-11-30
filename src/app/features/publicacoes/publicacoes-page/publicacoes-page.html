@@ -15,7 +15,7 @@
 @if (carregando()) {
   <div class="carregando"><mt-spinner /></div>
 } @else if (publicacoes().length === 0) {
-  <mt-card><mt-empty-state [titulo]="i18n.t('publicacoes.vazioTitulo')" /></mt-card>
+  <mt-card><mt-empty-state [titulo]="i18n.t('publicacoes.vazioTitulo')" icone="imagem" /></mt-card>
 } @else {
   <div class="lista">
     @for (p of publicacoes(); track p.id) {
@@ -27,7 +27,7 @@
               <span class="post__lugar">· {{ p.placeName }}</span>
             }
             @if (p.rating) {
-              <span class="post__nota">★ {{ p.rating }}</span>
+              <span class="post__nota"><mt-icon nome="estrela-preenchida" [tamanho]="14" />{{ p.rating }}</span>
             }
           </div>
           <mt-badge [tom]="tomDoStatus(p.status)">{{ rotuloDoStatus(p.status) }}</mt-badge>
@@ -38,7 +38,7 @@
         }
 
         <div class="post__rodape">
-          <span class="post__metrica">♥ {{ p.likeCount }}</span>
+          <span class="post__metrica"><mt-icon nome="curtida" [tamanho]="14" />{{ p.likeCount }}</span>
           <button type="button" class="post__link" (click)="alternarExpandida(p.id)">
             {{ i18n.t('publicacoes.verComentarios') }} ({{ p.commentCount }})
           </button>

@@ -6,8 +6,13 @@
   <mt-button variante="contorno" (click)="carregar()">{{ i18n.t('saude.atualizar') }}</mt-button>
 </div>
 
-@if (carregando()) {
+@if (carregando() && !saude()) {
   <div class="carregando"><mt-spinner [tamanho]="32" /></div>
+} @else if (erro() && !saude()) {
+  <mt-card class="erro-card">
+    <p>{{ erro() }}</p>
+    <mt-button variante="contorno" (click)="carregar()">{{ i18n.t('comum.tentarNovamente') }}</mt-button>
+  </mt-card>
 } @else if (saude(); as dados) {
   <mt-card class="secao">
     <h2 class="secao__titulo">{{ i18n.t('saude.servicos') }}</h2>
@@ -24,15 +29,66 @@
     </div>
   </mt-card>
 
+  @if (dados.flows?.length) {
+    <mt-card class="secao">
+      <h2 class="secao__titulo">{{ i18n.t('saude.fluxos') }}</h2>
+      <p class="aviso">{{ i18n.t('saude.fluxosAjuda') }}</p>
+      <div class="servicos">
+        @for (fluxo of dados.flows; track fluxo.id) {
+          <div class="servico">
+            <span class="servico__nome">{{ fluxo.name }}</span>
+            <mt-badge [tom]="tomDoStatus(fluxo.status)">{{ rotuloDoStatus(fluxo.status) }}</mt-badge>
+            @if (fluxo.detail) {
+              <span class="servico__detalhe">{{ fluxo.detail }}</span>
+            }
+          </div>
+        }
+      </div>
+    </mt-card>
+  }
+
+  @if (dados.workers) {
+    <mt-card class="secao">
+      <h2 class="secao__titulo">{{ i18n.t('saude.workers') }}</h2>
+      <div class="servicos">
+        @for (entrada of workersLista(dados.workers); track entrada.nome) {
+          <div class="servico">
+            <span class="servico__nome">{{ entrada.nome }}</span>
+            <span class="servico__detalhe">{{ entrada.status }}</span>
+          </div>
+        }
+      </div>
+    </mt-card>
+  }
+
   <mt-card class="secao">
     <h2 class="secao__titulo">{{ i18n.t('saude.host') }}</h2>
-    @if (dados.host.cpu === null) {
+    @if (gaugesHost().length === 0) {
       <p class="aviso">{{ i18n.t('saude.hostIndisponivel') }}</p>
     } @else {
-      <div class="host">
-        <div><strong>{{ dados.host.cpu }}%</strong><span>CPU</span></div>
-        <div><strong>{{ dados.host.memory }}%</strong><span>Memória</span></div>
-        <div><strong>{{ dados.host.disk }}%</strong><span>Disco</span></div>
+      <div class="gauges">
+        @for (g of gaugesHost(); track g.rotulo) {
+          <div class="gauge">
+            <ngx-charts-gauge [results]="g.resultados" [scheme]="esquemaGauge" [min]="0" [max]="100" [units]="'%'" [showAxis]="false" [bigSegments]="4" [smallSegments]="2" [view]="[160, 160]" />
+            <span class="gauge__rotulo">{{ g.rotulo }}</span>
+          </div>
+        }
+      </div>
+    }
+  </mt-card>
+
+  <mt-card class="secao">
+    <h2 class="secao__titulo">{{ i18n.t('saude.container') }}</h2>
+    @if (gaugesContainer().length === 0) {
+      <p class="aviso">{{ i18n.t('saude.containerIndisponivel') }}</p>
+    } @else {
+      <div class="gauges">
+        @for (g of gaugesContainer(); track g.rotulo) {
+          <div class="gauge">
+            <ngx-charts-gauge [results]="g.resultados" [scheme]="esquemaGauge" [min]="0" [max]="100" [units]="'%'" [showAxis]="false" [bigSegments]="4" [smallSegments]="2" [view]="[160, 160]" />
+            <span class="gauge__rotulo">{{ g.rotulo }}</span>
+          </div>
+        }
       </div>
     }
   </mt-card>
@@ -44,6 +100,6 @@
 
   <mt-card class="secao" [semPadding]="true">
     <h2 class="secao__titulo secao__titulo--com-padding">{{ i18n.t('saude.falhasRecentes') }}</h2>
-    <mt-data-table [colunas]="colunasFalhas" [linhas]="dados.integrationFailures" [tituloVazio]="i18n.t('saude.vazioFalhas')" />
+    <mt-data-table [colunas]="colunasFalhas" [linhas]="dados.integrationFailures" [tituloVazio]="i18n.t('saude.vazioFalhas')" iconeVazio="pulso" />
   </mt-card>
 }

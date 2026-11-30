@@ -30,7 +30,7 @@
 </mt-card>
 
 <mt-card [semPadding]="true">
-  <mt-data-table [colunas]="colunas" [linhas]="cupons()" [carregando]="carregando()" [tituloVazio]="i18n.t('cupons.vazioTitulo')">
+  <mt-data-table [colunas]="colunas" [linhas]="cupons()" [carregando]="carregando()" [tituloVazio]="i18n.t('cupons.vazioTitulo')" iconeVazio="ticket">
     <ng-template #acoesLinha let-cupom>
       <div class="linha-acoes">
         <mt-button variante="fantasma" (click)="editar(cupom)">{{ i18n.t('cupons.editar') }}</mt-button>

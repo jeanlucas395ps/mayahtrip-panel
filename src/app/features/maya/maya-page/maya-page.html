@@ -10,7 +10,7 @@
 </div>
 
 <mt-card [semPadding]="true">
-  <mt-data-table [colunas]="colunas" [linhas]="agentes()" [carregando]="carregando()" [tituloVazio]="i18n.t('maya.vazioTitulo')">
+  <mt-data-table [colunas]="colunas" [linhas]="agentes()" [carregando]="carregando()" [tituloVazio]="i18n.t('maya.vazioTitulo')" iconeVazio="conversa">
     <ng-template #acoesLinha let-agente>
       <div class="linha-acoes">
         <mt-badge [tom]="agente.isActive ? 'sucesso' : 'neutro'">{{ agente.isActive ? i18n.t('comum.ativo') : i18n.t('comum.inativo') }}</mt-badge>

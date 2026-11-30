@@ -1,6 +1,6 @@
 @if (naoEncontrado()) {
   <mt-card>
-    <mt-empty-state [titulo]="i18n.t('geo.naoEncontrado')">
+    <mt-empty-state [titulo]="i18n.t('geo.naoEncontrado')" icone="globo">
       <a acao [routerLink]="['/geografia/paises']">
         <mt-button variante="contorno">{{ i18n.t('geo.voltarParaLista') }}</mt-button>
       </a>
@@ -59,7 +59,7 @@
   @if (!ehNovo) {
     <mt-card [semPadding]="true" class="cidades">
       <h2 class="cidades__titulo">{{ i18n.t('geo.cidadesDoPais') }}</h2>
-      <mt-data-table [colunas]="colunasCidades" [linhas]="cidades()" [tituloVazio]="i18n.t('geo.vazioCidadesTitulo')" (linhaClicada)="abrirCidade($event)" />
+      <mt-data-table [colunas]="colunasCidades" [linhas]="cidades()" [tituloVazio]="i18n.t('geo.vazioCidadesTitulo')" iconeVazio="globo" [clicavel]="true" (linhaClicada)="abrirCidade($event)" />
     </mt-card>
   }
 }

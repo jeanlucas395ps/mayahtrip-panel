@@ -26,6 +26,16 @@
   padding: var(--esp-40);
 }
 
+.erro-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-14);
+  padding: var(--esp-40);
+  text-align: center;
+  color: var(--cor-texto-secundario);
+}
+
 .filas {
   display: grid;
   gap: var(--esp-16);

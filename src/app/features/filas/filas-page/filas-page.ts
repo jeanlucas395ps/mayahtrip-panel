@@ -25,6 +25,7 @@ export class FilasPage implements OnInit {
 
   protected readonly carregando = signal(true);
   protected readonly estado = signal<EstadoFilas | null>(null);
+  protected readonly erro = signal<string | null>(null);
   protected readonly filas = FILAS;
 
   ngOnInit(): void {
@@ -33,13 +34,16 @@ export class FilasPage implements OnInit {
 
   carregar(): void {
     this.carregando.set(true);
+    this.erro.set(null);
     this.api.buscar().subscribe({
       next: (estado) => {
         this.estado.set(estado);
         this.carregando.set(false);
       },
       error: (erro: HttpErrorResponse) => {
-        this.toast.mostrar(mensagemDoErro(erro, this.i18n.t('comum.erroGenerico')), { tom: 'erro' });
+        const mensagem = mensagemDoErro(erro, this.i18n.t('comum.erroGenerico'));
+        this.toast.mostrar(mensagem, { tom: 'erro' });
+        this.erro.set(mensagem);
         this.carregando.set(false);
       },
     });

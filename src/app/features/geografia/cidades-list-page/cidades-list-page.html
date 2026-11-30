@@ -19,7 +19,7 @@
 </mt-card>
 
 <mt-card [semPadding]="true">
-  <mt-data-table [colunas]="colunas" [linhas]="cidades()" [carregando]="carregando()" [tituloVazio]="i18n.t('geo.vazioCidadesTitulo')" (linhaClicada)="abrir($event)">
+  <mt-data-table [colunas]="colunas" [linhas]="cidades()" [carregando]="carregando()" [tituloVazio]="i18n.t('geo.vazioCidadesTitulo')" iconeVazio="globo" [clicavel]="true" (linhaClicada)="abrir($event)">
     <ng-template #capaLinha let-cidade>
       <div class="capa-com-bandeira">
         @if (urlBandeira(cidade); as bandeira) {

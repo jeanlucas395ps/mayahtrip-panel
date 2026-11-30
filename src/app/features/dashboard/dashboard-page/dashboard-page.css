@@ -60,7 +60,7 @@
   border: 0;
   border-radius: var(--raio-pilula);
   background: var(--cor-acao);
-  color: #fff;
+  color: var(--mt-branco);
   font-size: var(--tipo-sm-tam);
   font-weight: 700;
   cursor: pointer;

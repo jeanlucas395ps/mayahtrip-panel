@@ -19,7 +19,7 @@
 </mt-card>
 
 <mt-card [semPadding]="true">
-  <mt-data-table [colunas]="colunas" [linhas]="paises()" [carregando]="carregando()" [tituloVazio]="i18n.t('geo.vazioPaisesTitulo')" (linhaClicada)="abrir($event)">
+  <mt-data-table [colunas]="colunas" [linhas]="paises()" [carregando]="carregando()" [tituloVazio]="i18n.t('geo.vazioPaisesTitulo')" iconeVazio="globo" [clicavel]="true" (linhaClicada)="abrir($event)">
     <ng-template #capaLinha let-pais>
       <div class="capa-com-bandeira">
         @if (urlBandeira(pais); as bandeira) {

@@ -1,0 +1,203 @@
+@if (naoEncontrada()) {
+  <mt-card>
+    <mt-empty-state [titulo]="i18n.t('viagens.naoEncontrada')" icone="mala">
+      <a acao [routerLink]="['/viagens']">
+        <mt-button variante="contorno">{{ i18n.t('geo.voltarParaLista') }}</mt-button>
+      </a>
+    </mt-empty-state>
+  </mt-card>
+} @else if (carregando()) {
+  <div class="carregando"><mt-spinner [tamanho]="32" /></div>
+} @else if (viagem(); as v) {
+  <a class="voltar" [routerLink]="['/viagens']"><mt-icon nome="cheveron-esquerda" [tamanho]="14" />{{ i18n.t('comum.voltar') }}</a>
+
+  <div class="pagina__topo">
+    <h1 class="pagina__titulo">{{ v.title }}</h1>
+    <mt-badge [tom]="tomDoStatus(v.status)">{{ rotuloDoStatus(v.status) }}</mt-badge>
+    <mt-badge [tom]="v.isActive ? 'sucesso' : 'neutro'">{{ v.isActive ? i18n.t('comum.ativo') : i18n.t('comum.inativo') }}</mt-badge>
+    <mt-badge [tom]="v.visibility === 'public' ? 'info' : 'neutro'">{{ v.visibility === 'public' ? i18n.t('viagens.publica') : i18n.t('viagens.privada') }}</mt-badge>
+  </div>
+  <p class="pagina__subtitulo">{{ v.ownerName }} · {{ v.ownerEmail }}</p>
+
+  <div class="acoes">
+    <mt-button variante="contorno" (click)="alternarAtiva()">{{ v.isActive ? i18n.t('viagens.desativar') : i18n.t('viagens.ativar') }}</mt-button>
+    <mt-button variante="contorno" (click)="alternarVisibilidade()">
+      {{ v.visibility === 'public' ? i18n.t('viagens.tornarPrivada') : i18n.t('viagens.tornarPublica') }}
+    </mt-button>
+    <mt-button variante="perigo" (click)="excluir()">{{ i18n.t('viagens.excluir') }}</mt-button>
+  </div>
+
+  <div class="grade-secoes">
+    <mt-card class="secao">
+      <h2 class="secao__titulo"><mt-icon nome="globo" [tamanho]="16" />{{ i18n.t('viagens.secaoVisaoGeral') }}</h2>
+      @if (v.description) {
+        <p class="descricao">{{ v.description }}</p>
+      }
+      <dl class="campos">
+        <div><dt>{{ i18n.t('viagens.colunaDestinos') }}</dt><dd>{{ v.destinations.join(', ') || '—' }}</dd></div>
+        <div><dt>{{ i18n.t('viagens.fichaDatas') }}</dt><dd>{{ v.startDate ?? '—' }} → {{ v.endDate ?? '—' }}</dd></div>
+        @if (v.durationDays) {
+          <div><dt>{{ i18n.t('viagens.fichaDuracao') }}</dt><dd>{{ v.durationDays }} {{ i18n.t('viagens.dias') }}</dd></div>
+        }
+        <div><dt>{{ i18n.t('viagens.filtroModo') }}</dt><dd>{{ rotuloDoModo(v.startMode) }}</dd></div>
+        <div><dt>{{ i18n.t('viagens.campoViajantes') }}</dt><dd>{{ formatarViajantes(v.adultCount, v.childCount) }}</dd></div>
+        @if (v.budgetAmount) {
+          <div><dt>{{ i18n.t('viagens.campoOrcamento') }}</dt><dd>{{ formatarValor(+v.budgetAmount, v.budgetCurrency ?? 'BRL') }}</dd></div>
+        }
+      </dl>
+    </mt-card>
+
+    <mt-card class="secao">
+      <h2 class="secao__titulo"><mt-icon nome="usuario" [tamanho]="16" />{{ i18n.t('viagens.fichaParticipantes') }}</h2>
+      @if (v.participants.length === 0) {
+        <p class="vazio">{{ i18n.t('viagens.participantesVazio') }}</p>
+      } @else {
+        <ul class="lista-simples">
+          @for (p of v.participants; track p.displayName) {
+            <li>{{ p.displayName }} <span class="detalhe">{{ p.role ?? p.partyKind }}</span></li>
+          }
+        </ul>
+      }
+    </mt-card>
+
+    <mt-card class="secao secao--larga">
+      <h2 class="secao__titulo"><mt-icon nome="pino" [tamanho]="16" />{{ i18n.t('viagens.secaoRoteiro') }}</h2>
+      @if (!roteiro() || roteiro()!.days.length === 0) {
+        <p class="vazio">{{ i18n.t('viagens.roteiroVazio') }}</p>
+      } @else {
+        @for (dia of roteiro()!.days; track dia.id) {
+          <div class="dia-roteiro">
+            <p class="dia-roteiro__titulo">{{ i18n.t('viagens.dia') }} {{ dia.dayNumber }}{{ dia.date ? ' · ' + dia.date : '' }}{{ dia.title ? ' — ' + dia.title : '' }}</p>
+            @if (dia.stops.length === 0) {
+              <p class="vazio vazio--pequeno">{{ i18n.t('viagens.paradasVazio') }}</p>
+            } @else {
+              <ul class="lista-simples">
+                @for (parada of dia.stops; track parada.id) {
+                  <li>
+                    <mt-icon [nome]="parada.done ? 'estrela-preenchida' : 'pino'" [tamanho]="13" />
+                    {{ parada.title ?? i18n.t('viagens.paradaSemTitulo') }}
+                    <span class="detalhe">
+                      @if (parada.startTime) { {{ parada.startTime }} }
+                      @if (parada.durationMinutes) { · {{ formatarMinutos(parada.durationMinutes) }} }
+                    </span>
+                  </li>
+                }
+              </ul>
+            }
+            @if (dia.transfers.length > 0) {
+              <p class="detalhe transferencias">
+                {{ i18n.t('viagens.deslocamentos') }}:
+                @for (t of dia.transfers; track t.id) {
+                  <span class="chip chip--neutro">{{ t.transportType ?? '—' }}{{ t.durationSeconds ? ' · ' + formatarMinutos(t.durationSeconds / 60) : '' }}</span>
+                }
+              </p>
+            }
+          </div>
+        }
+      }
+    </mt-card>
+
+    <mt-card class="secao secao--larga">
+      <h2 class="secao__titulo"><mt-icon nome="carteira" [tamanho]="16" />{{ i18n.t('viagens.secaoGastos') }}</h2>
+      @if (!gastos() || gastos()!.expenses.length === 0) {
+        <p class="vazio">{{ i18n.t('viagens.gastosVazio') }}</p>
+      } @else {
+        <dl class="campos">
+          <div><dt>{{ i18n.t('viagens.totalGasto') }}</dt><dd>{{ formatarValor(gastos()!.total, gastos()!.currency) }}</dd></div>
+          @if (gastos()!.budgetAmount) {
+            <div><dt>{{ i18n.t('viagens.campoOrcamento') }}</dt><dd>{{ formatarValor(gastos()!.budgetAmount!, gastos()!.budgetCurrency ?? gastos()!.currency) }}</dd></div>
+          }
+        </dl>
+        <table class="tabela-simples">
+          <thead>
+            <tr>
+              <th>{{ i18n.t('viagens.colunaGasto') }}</th>
+              <th>{{ i18n.t('viagens.colunaCategoria') }}</th>
+              <th>{{ i18n.t('viagens.colunaPagoPor') }}</th>
+              <th>{{ i18n.t('viagens.colunaValor') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (g of gastos()!.expenses; track g.id) {
+              <tr>
+                <td>{{ g.title }}</td>
+                <td>{{ g.categoryName }}</td>
+                <td>{{ g.paidByName }}</td>
+                <td>{{ formatarValor(g.amountOriginal, g.currencyOriginal) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        @if (gastos()!.balances.length > 0) {
+          <p class="detalhe secao__subtitulo">{{ i18n.t('viagens.saldos') }}</p>
+          <ul class="lista-simples">
+            @for (s of gastos()!.balances; track s.participantId) {
+              <li>{{ s.displayName }} <span class="detalhe">{{ formatarValor(s.net, gastos()!.currency) }}</span></li>
+            }
+          </ul>
+        }
+      }
+    </mt-card>
+
+    <mt-card class="secao">
+      <h2 class="secao__titulo"><mt-icon nome="etiqueta" [tamanho]="16" />{{ i18n.t('viagens.secaoDocumentos') }}</h2>
+      @if (!documentos() || (documentos()!.documents.length === 0 && documentos()!.links.length === 0)) {
+        <p class="vazio">{{ i18n.t('viagens.documentosVazio') }}</p>
+      } @else {
+        @if (documentos()!.documents.length > 0) {
+          <ul class="lista-simples">
+            @for (d of documentos()!.documents; track d.id) {
+              <li>{{ d.name }} <span class="detalhe">{{ formatarBytes(d.fileSize) }}</span></li>
+            }
+          </ul>
+        }
+        @if (documentos()!.links.length > 0) {
+          <ul class="lista-simples">
+            @for (l of documentos()!.links; track l.id) {
+              <li><a [href]="l.url" target="_blank" rel="noopener">{{ l.title }}</a></li>
+            }
+          </ul>
+        }
+      }
+    </mt-card>
+
+    <mt-card class="secao">
+      <h2 class="secao__titulo"><mt-icon nome="mala" [tamanho]="16" />{{ i18n.t('viagens.secaoMala') }}</h2>
+      @if (!mala() || mala()!.bags.length === 0) {
+        <p class="vazio">{{ i18n.t('viagens.malaVazia') }}</p>
+      } @else {
+        @for (bolsa of mala()!.bags; track bolsa.participantId) {
+          <p class="dia-roteiro__titulo">{{ bolsa.displayName }} <span class="detalhe">{{ contarProntos(bolsa.items) }}</span></p>
+          @if (bolsa.items.length === 0) {
+            <p class="vazio vazio--pequeno">{{ i18n.t('viagens.itensVazio') }}</p>
+          } @else {
+            <ul class="lista-simples">
+              @for (item of bolsa.items; track item.id) {
+                <li>
+                  <mt-icon [nome]="item.isPacked ? 'estrela-preenchida' : 'mala'" [tamanho]="13" />
+                  {{ item.name }} <span class="detalhe">{{ item.categoryName }} · {{ item.quantity }}x</span>
+                </li>
+              }
+            </ul>
+          }
+        }
+      }
+    </mt-card>
+
+    <mt-card class="secao">
+      <h2 class="secao__titulo"><mt-icon nome="lista" [tamanho]="16" />{{ i18n.t('viagens.secaoCompras') }}</h2>
+      @if (!compras() || compras()!.items.length === 0) {
+        <p class="vazio">{{ i18n.t('viagens.comprasVazia') }}</p>
+      } @else {
+        <ul class="lista-simples">
+          @for (item of compras()!.items; track item.id) {
+            <li>
+              <mt-icon [nome]="item.isPurchased ? 'estrela-preenchida' : 'lista'" [tamanho]="13" />
+              {{ item.name }} <span class="detalhe">{{ item.quantity }}x{{ item.estimatedPrice ? ' · ' + formatarValor(item.estimatedPrice, item.currency ?? 'BRL') : '' }}{{ item.storeName ? ' · ' + item.storeName : '' }}</span>
+            </li>
+          }
+        </ul>
+      }
+    </mt-card>
+  </div>
+}

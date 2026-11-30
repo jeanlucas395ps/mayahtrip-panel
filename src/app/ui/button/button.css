@@ -17,14 +17,14 @@
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background-color var(--duracao-padrao) var(--easing-padrao),
-    border-color var(--duracao-padrao) var(--easing-padrao),
-    transform var(--duracao-rapida) var(--easing-padrao),
-    box-shadow var(--duracao-padrao) var(--easing-padrao);
+    background-color var(--duracao-padrao) var(--easing-saida),
+    border-color var(--duracao-padrao) var(--easing-saida),
+    transform var(--duracao-rapida) var(--easing-saida),
+    box-shadow var(--duracao-padrao) var(--easing-saida);
 }
 
 .botao:active:not(:disabled) {
-  transform: scale(0.97);
+  transform: scale(var(--escala-toque));
 }
 
 .botao:disabled {

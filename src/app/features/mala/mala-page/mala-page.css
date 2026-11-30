@@ -39,12 +39,19 @@
 }
 
 .expandir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 0;
   background: transparent;
-  font-size: 14px;
   color: var(--cor-texto-secundario);
   cursor: pointer;
   width: 20px;
+  transition: transform var(--duracao-rapida) var(--easing-saida);
+}
+
+.expandir--aberto {
+  transform: rotate(-180deg);
 }
 
 .categoria__nome {

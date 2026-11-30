@@ -9,8 +9,13 @@
   </label>
 </div>
 
-@if (carregando()) {
+@if (carregando() && !painel()) {
   <div class="carregando"><mt-spinner [tamanho]="32" /></div>
+} @else if (erro() && !painel()) {
+  <mt-card class="erro-card">
+    <p>{{ erro() }}</p>
+    <mt-button variante="contorno" (click)="carregar()">{{ i18n.t('comum.tentarNovamente') }}</mt-button>
+  </mt-card>
 } @else if (painel(); as dados) {
   <div class="grade-moedas">
     @for (moeda of dados.currencies; track moeda.currency) {
@@ -41,7 +46,7 @@
   <mt-card class="secao">
     <h2 class="secao__titulo">{{ i18n.t('financeiro.graficoMensal') }}</h2>
     @if (serieMensal().length) {
-      <ngx-charts-line-chart class="grafico" [results]="serieMensal()" [scheme]="esquema" [xAxis]="true" [yAxis]="true" [autoScale]="true" [roundDomains]="true" />
+      <ngx-charts-line-chart class="grafico" [results]="serieMensal()" [scheme]="esquema()" [xAxis]="true" [yAxis]="true" [autoScale]="true" [roundDomains]="true" />
     } @else {
       <p class="vazio">{{ i18n.t('financeiro.semDados') }}</p>
     }

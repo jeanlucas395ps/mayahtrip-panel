@@ -84,6 +84,9 @@
 }
 
 .post__nota {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-4);
   margin-left: var(--esp-8);
   color: var(--mt-estrela);
   font-weight: 700;
@@ -105,8 +108,15 @@
 }
 
 .post__metrica {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-4);
   font-size: var(--tipo-sm-tam);
   color: var(--cor-texto-secundario);
+}
+
+.post__metrica mt-icon {
+  color: var(--mt-rosa-curtida);
 }
 
 .post__link {

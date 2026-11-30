@@ -1,5 +1,9 @@
 <div class="marca">
-  <span class="marca__nome">{{ i18n.t('shell.marca') }}</span>
+  <img class="marca__logo" src="/brand/mayahtrip-logo-oficial.svg" [alt]="i18n.t('shell.marca')" />
+  <svg class="marca__simbolo" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="12" cy="12" r="9" stroke="var(--mt-roxo)" stroke-width="2" />
+    <circle cx="12" cy="12" r="3" fill="var(--mt-lima)" />
+  </svg>
   <span class="marca__subtitulo">{{ i18n.t('shell.subtitulo') }}</span>
 </div>
 

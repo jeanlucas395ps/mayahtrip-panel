@@ -13,11 +13,15 @@
   margin-bottom: var(--esp-24);
 }
 
-.marca__nome {
-  font-family: var(--fonte-display);
-  font-size: 26px;
-  color: var(--cor-texto-primario);
-  line-height: 1;
+.marca__logo {
+  height: 28px;
+  width: auto;
+}
+
+.marca__simbolo {
+  display: none;
+  width: 24px;
+  height: 24px;
 }
 
 .marca__subtitulo {
@@ -65,7 +69,7 @@
 
 .item--ativo {
   background: var(--cor-acao);
-  color: #fff;
+  color: var(--mt-branco);
   font-weight: 700;
 }
 
@@ -83,9 +87,14 @@
 /* Espelha o breakpoint de `app-shell.css` (barra lateral vira só ícones). */
 @media (max-width: 1024px) {
   .marca__subtitulo,
+  .marca__logo,
   .item__rotulo,
   .grupo__titulo {
     display: none;
+  }
+
+  .marca__simbolo {
+    display: block;
   }
 
   .marca {

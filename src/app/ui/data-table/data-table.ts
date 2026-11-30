@@ -1,6 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, ContentChild, input, output, TemplateRef } from '@angular/core';
 import { EmptyState } from '../empty-state/empty-state';
+import type { NomeIcone } from '../icon/icon';
 import { Spinner } from '../spinner/spinner';
 
 export interface ColunaTabela<T> {
@@ -27,7 +28,16 @@ export class DataTable<T> {
   readonly linhas = input.required<T[]>();
   readonly carregando = input(false);
   readonly tituloVazio = input('Nada por aqui ainda.');
+  readonly iconeVazio = input<NomeIcone>('busca');
+  /** Só mostra afordância de clique (cursor, hover, foco por teclado) quando a tela realmente escuta `linhaClicada`. */
+  readonly clicavel = input(false);
   readonly linhaClicada = output<T>();
+
+  aoAcionarLinha(evento: Event, linha: T): void {
+    if (!this.clicavel()) return;
+    evento.preventDefault();
+    this.linhaClicada.emit(linha);
+  }
 
   @ContentChild('acoesLinha') acoesTemplate?: TemplateRef<{ $implicit: T }>;
   /** Célula fixa antes das colunas normais — miniatura de capa, por exemplo

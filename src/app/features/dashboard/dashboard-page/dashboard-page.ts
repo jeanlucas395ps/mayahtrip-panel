@@ -58,8 +58,8 @@ export class DashboardPage implements OnInit {
     ];
   });
 
-  protected readonly esquemaNovos: Color = { name: 'novos', selectable: true, group: ScaleType.Ordinal, domain: ['#2b207f', '#c9ff27'] };
-  protected readonly esquemaAquisicoes: Color = { name: 'aquisicoes', selectable: true, group: ScaleType.Ordinal, domain: ['#d4cefc', '#2b207f'] };
+  protected readonly esquemaNovos: Color = { name: 'novos', selectable: true, group: ScaleType.Ordinal, domain: ['#2b207f', '#e3ee8b'] };
+  protected readonly esquemaAquisicoes: Color = { name: 'aquisicoes', selectable: true, group: ScaleType.Ordinal, domain: ['#e9e6fa', '#2b207f'] };
 
   ngOnInit(): void {
     this.carregar();

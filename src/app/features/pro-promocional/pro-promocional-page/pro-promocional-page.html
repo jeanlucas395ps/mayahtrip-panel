@@ -20,7 +20,7 @@
 </mt-card>
 
 <mt-card [semPadding]="true">
-  <mt-data-table [colunas]="colunas" [linhas]="concessoes()" [carregando]="carregando()" [tituloVazio]="i18n.t('pro.vazioTitulo')">
+  <mt-data-table [colunas]="colunas" [linhas]="concessoes()" [carregando]="carregando()" [tituloVazio]="i18n.t('pro.vazioTitulo')" iconeVazio="estrela">
     <ng-template #acoesLinha let-item>
       @if (item.revokedAt) {
         <mt-badge tom="neutro">{{ i18n.t('pro.revogada') }}</mt-badge>

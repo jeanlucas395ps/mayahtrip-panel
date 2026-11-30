@@ -7,21 +7,10 @@
   color: var(--cor-texto-secundario);
 }
 
-.vazio__icone {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--cor-fundo-pagina);
-  color: var(--cor-texto-terciario);
-  margin-bottom: var(--esp-16);
-}
-
-::ng-deep .vazio__icone svg {
-  width: 26px;
-  height: 26px;
+.vazio__ilustracao {
+  width: 160px;
+  height: auto;
+  margin-bottom: var(--esp-12);
 }
 
 .vazio__titulo {

@@ -3,7 +3,9 @@ import type { Locale } from '../locale.model';
 /** Tela de entrada do administrador (`PANEL.md` §2, acesso). */
 export const DICIONARIO_AUTH: Record<Locale, Record<string, string>> = {
   'pt-BR': {
-    'auth.kicker': 'Painel MayahTrip',
+    'auth.heroSlogan1': 'Planeje menos.',
+    'auth.heroSlogan2': 'Viaje mais.',
+    'auth.heroTexto': 'O centro de operação por trás de cada roteiro, gasto e descoberta da comunidade MayahTrip.',
     'auth.titulo': 'Entrar',
     'auth.subtitulo': 'Operar a plataforma: contas, viagens, cobrança e comunidade.',
     'auth.campoEmail': 'E-mail',
@@ -14,7 +16,9 @@ export const DICIONARIO_AUTH: Record<Locale, Record<string, string>> = {
     'auth.semConta': 'Conta de administrador, separada da conta do app.',
   },
   en: {
-    'auth.kicker': 'MayahTrip panel',
+    'auth.heroSlogan1': 'Plan less.',
+    'auth.heroSlogan2': 'Travel more.',
+    'auth.heroTexto': "The operations center behind every itinerary, expense and discovery in MayahTrip's community.",
     'auth.titulo': 'Sign in',
     'auth.subtitulo': 'Operate the platform: accounts, trips, billing and community.',
     'auth.campoEmail': 'Email',
@@ -25,7 +29,9 @@ export const DICIONARIO_AUTH: Record<Locale, Record<string, string>> = {
     'auth.semConta': 'Administrator account, separate from the app account.',
   },
   es: {
-    'auth.kicker': 'Panel MayahTrip',
+    'auth.heroSlogan1': 'Planea menos.',
+    'auth.heroSlogan2': 'Viaja más.',
+    'auth.heroTexto': 'El centro de operaciones detrás de cada itinerario, gasto y descubrimiento de la comunidad MayahTrip.',
     'auth.titulo': 'Entrar',
     'auth.subtitulo': 'Operar la plataforma: cuentas, viajes, cobros y comunidad.',
     'auth.campoEmail': 'Correo',

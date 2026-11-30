@@ -68,6 +68,11 @@ export const routes: Routes = [
         data: { titulo: 'viagens.titulo' },
       },
       {
+        path: 'viagens/:id',
+        loadComponent: () => import('./features/viagens/viagem-detail-page/viagem-detail-page').then((m) => m.ViagemDetailPage),
+        data: { titulo: 'viagens.titulo' },
+      },
+      {
         path: 'denuncias',
         loadComponent: () => import('./features/denuncias/denuncias-page/denuncias-page').then((m) => m.DenunciasPage),
         data: { titulo: 'denuncias.titulo' },

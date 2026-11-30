@@ -1,7 +1,7 @@
 @if (carregando()) {
   <div class="tabela__carregando"><mt-spinner /></div>
 } @else if (linhas().length === 0) {
-  <mt-empty-state [titulo]="tituloVazio()" />
+  <mt-empty-state [titulo]="tituloVazio()" [icone]="iconeVazio()" />
 } @else {
   <div class="tabela-wrap">
     <table class="tabela">
@@ -20,7 +20,14 @@
       </thead>
       <tbody>
         @for (linha of linhas(); track $index) {
-          <tr (click)="linhaClicada.emit(linha)">
+          <tr
+            [class.tabela__linha--clicavel]="clicavel()"
+            [attr.tabindex]="clicavel() ? 0 : null"
+            [attr.role]="clicavel() ? 'button' : null"
+            (click)="aoAcionarLinha($event, linha)"
+            (keydown.enter)="aoAcionarLinha($event, linha)"
+            (keydown.space)="aoAcionarLinha($event, linha)"
+          >
             @if (capaTemplate) {
               <td class="tabela__td-capa">
                 <ng-container *ngTemplateOutlet="capaTemplate; context: { $implicit: linha }" />

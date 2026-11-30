@@ -8,6 +8,7 @@ import { Button } from '../../../ui/button/button';
 import { Card } from '../../../ui/card/card';
 import { DataTable, type ColunaTabela } from '../../../ui/data-table/data-table';
 import { FormField } from '../../../ui/form-field/form-field';
+import { Icon } from '../../../ui/icon/icon';
 import { ToastService } from '../../../ui/toast/toast.service';
 import { HubConteudoApiService, type ItemIngestao, type StatusItemIngestao, type TarefaEditorial } from '../hub-conteudo-api.service';
 
@@ -24,7 +25,7 @@ const STATUS: StatusItemIngestao[] = ['discovered', 'processing', 'ai_validated'
 
 @Component({
   selector: 'app-itens-page',
-  imports: [ReactiveFormsModule, Card, DataTable, Badge, Button, FormField],
+  imports: [ReactiveFormsModule, Card, DataTable, Badge, Button, FormField, Icon],
   templateUrl: './itens-page.html',
   styleUrl: './itens-page.css',
 })

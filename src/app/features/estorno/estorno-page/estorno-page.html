@@ -17,7 +17,7 @@
 </mt-card>
 
 <mt-card [semPadding]="true">
-  <mt-data-table [colunas]="colunas" [linhas]="elegiveis()" [carregando]="carregando()" [tituloVazio]="i18n.t('estorno.vazioTitulo')">
+  <mt-data-table [colunas]="colunas" [linhas]="elegiveis()" [carregando]="carregando()" [tituloVazio]="i18n.t('estorno.vazioTitulo')" iconeVazio="desfazer">
     <ng-template #acoesLinha let-item>
       <div class="linha-acoes">
         <mt-button variante="contorno" (click)="estornar(item, 'trial')">{{ i18n.t('estorno.motivoTrial') }}</mt-button>

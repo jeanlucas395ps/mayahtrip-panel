@@ -19,6 +19,10 @@ export const DICIONARIO_ASSINATURAS: Record<Locale, Record<string, string>> = {
     'assinaturas.selosCupom': 'Cupom',
     'assinaturas.selosPromo': 'Promo',
     'assinaturas.vazioTitulo': 'Nenhuma assinatura encontrada',
+    'assinaturas.kpiAtivas': 'Ativas',
+    'assinaturas.kpiTeste': 'Em teste',
+    'assinaturas.kpiAtraso': 'Em atraso',
+    'assinaturas.kpiCanceladas': 'Canceladas/expiradas',
   },
   en: {
     'assinaturas.titulo': 'Subscriptions',
@@ -37,6 +41,10 @@ export const DICIONARIO_ASSINATURAS: Record<Locale, Record<string, string>> = {
     'assinaturas.selosCupom': 'Coupon',
     'assinaturas.selosPromo': 'Promo',
     'assinaturas.vazioTitulo': 'No subscriptions found',
+    'assinaturas.kpiAtivas': 'Active',
+    'assinaturas.kpiTeste': 'Trialing',
+    'assinaturas.kpiAtraso': 'Past due',
+    'assinaturas.kpiCanceladas': 'Cancelled/expired',
   },
   es: {
     'assinaturas.titulo': 'Suscripciones',
@@ -55,5 +63,9 @@ export const DICIONARIO_ASSINATURAS: Record<Locale, Record<string, string>> = {
     'assinaturas.selosCupom': 'Cupón',
     'assinaturas.selosPromo': 'Promo',
     'assinaturas.vazioTitulo': 'No se encontraron suscripciones',
+    'assinaturas.kpiAtivas': 'Activas',
+    'assinaturas.kpiTeste': 'En prueba',
+    'assinaturas.kpiAtraso': 'Atrasadas',
+    'assinaturas.kpiCanceladas': 'Canceladas/expiradas',
   },
 };

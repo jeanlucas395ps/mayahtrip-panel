@@ -4,6 +4,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslationService } from '../../core/i18n/translation.service';
 import { Button } from '../../ui/button/button';
 import { FormField } from '../../ui/form-field/form-field';
+import { Icon } from '../../ui/icon/icon';
 import type { CorpoPlano, Plano } from './planos-api.service';
 
 export interface DadosPlanoFormDialog {
@@ -12,7 +13,7 @@ export interface DadosPlanoFormDialog {
 
 @Component({
   selector: 'app-plano-form-dialog',
-  imports: [ReactiveFormsModule, Button, FormField],
+  imports: [ReactiveFormsModule, Button, FormField, Icon],
   templateUrl: './plano-form-dialog.html',
   styleUrl: './plano-form-dialog.css',
 })

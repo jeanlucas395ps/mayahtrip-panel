@@ -1,55 +1,73 @@
 /*
- * Tokens de design do painel novo.
- * Fonte: mayahtrip-base/.docs/DESIGN.md (Colors, Typography, Shapes,
- * Elevation, Motion) e DESIGN_SYSTEM.md (contrato curto).
- * Duas camadas: primitivas (valor de marca, não usar direto em componente)
- * e semânticas (papel de uso — é isso que os componentes devem consumir).
- * Qualquer cor nova entra aqui primeiro (DESIGN_SYSTEM.md §Don't).
+ * Tokens de design do painel.
+ * Fonte: design system mayahtrip v2 (project/tokens.json do artifact de
+ * design). Duas camadas: primitivas (valor de marca, não usar direto em
+ * componente) e semânticas (papel de uso — é isso que os componentes devem
+ * consumir). Os nomes --cor-, --esp-, --raio- e --sombra- são os mesmos de
+ * antes — só os VALORES por trás mudaram pra bater com a v2 (neutros
+ * quentes, lima #E3EE8B no lugar do verde-limão antigo, etc.) — assim o
+ * resto do app (que já consome esses nomes) se realinha sem precisar tocar
+ * em cada componente. Qualquer cor nova entra aqui primeiro.
  */
 
 :root {
   /* ---------- Primitivas: marca ---------- */
   --mt-roxo: #2b207f;
-  --mt-roxo-hover: #3b2f91;
-  --mt-roxo-profundo: #1e1760;
-  --mt-lima: #c9ff27;
-  --mt-lima-hover: #b8e821;
-  --mt-lima-contorno: #9acc1f;
-  --mt-lima-suave-fundo: #eeffc2;
-  --mt-lima-suave-texto: #3a4d00;
-  --mt-lima-dica-fundo: #f1ffd1;
-  --mt-lima-dica-texto: #2c3a00;
+  --mt-roxo-hover: #20185e;
+  --mt-roxo-profundo: #181246;
+  --mt-lima: #e3ee8b;
+  --mt-lima-hover: #ddea70;
+  --mt-lima-contorno: #a9c23a;
+  --mt-lima-suave-fundo: #f1f6cf;
+  --mt-lima-suave-texto: #3e4a0a;
+  --mt-lima-dica-fundo: #f1f6cf;
+  --mt-lima-dica-texto: #3e4a0a;
 
   /* ---------- Primitivas: neutros ---------- */
-  --mt-tinta: #15122e;
-  --mt-noite-splash: #120f2a;
-  --mt-ardosia: #5e5a73;
-  --mt-ardosia-clara: #8c889e;
-  --mt-icone-cinza: #9a97ab;
-  --mt-nevoa: #f4f3f8;
-  --mt-nevoa-funda: #e9e7f0;
-  --mt-linha: #e5e3ec;
-  --mt-linha-suave: #eeecf3;
-  --mt-lavanda: #ebe8ff;
-  --mt-lavanda-clara: #f8f7ff;
-  --mt-lavanda-texto: #d4cefc;
+  --mt-tinta: #1c1b19;
+  --mt-noite-splash: #1c1b19;
+  --mt-ardosia: #5c5b55;
+  --mt-ardosia-clara: #a5a5a0;
+  --mt-icone-cinza: #85857d;
+  --mt-nevoa: #efefea;
+  --mt-nevoa-funda: #e2e2dc;
+  --mt-linha: #d6d6ce;
+  --mt-linha-suave: #e8e8e2;
+  --mt-lavanda: #e9e6fa;
+  --mt-lavanda-clara: #f2f1f8;
+  --mt-lavanda-texto: #cfc8ff;
   --mt-branco: #ffffff;
+  --mt-surface: #fafaf7;
+  --mt-on-accent: #1c1b19;
+
+  /* ---------- Primitivas: cores pastel (cards, ilustração, tags) ---------- */
+  --mt-sand: #f3d79b;
+  --mt-sand-tint: #fbefd3;
+  --mt-on-sand-tint: #6b4208;
+  --mt-coral: #efa997;
+  --mt-sky: #bfd9f2;
+  --mt-sky-tint: #e2eef9;
+  --mt-on-sky-tint: #1f5388;
+  --mt-sage: #c5cec8;
+  --mt-focus-ring: #2b207f;
+  --mt-scrim: rgba(28, 27, 25, 0.5);
 
   /* ---------- Primitivas: semânticas de produto ---------- */
-  --mt-erro: #d2462a;
-  --mt-deve: #962a10;
-  --mt-deve-fundo: #ffe6e0;
-  --mt-receber: #3a6b00;
-  --mt-sucesso: #3a9a2e;
-  --mt-aviso: #e2a92a;
-  --mt-notificacao: #ff5a36;
-  --mt-estrela: #f5a524;
-  --mt-estrela-vazia: #d5d3de;
-  --mt-online: #7bd389;
+  --mt-erro: #b83a24;
+  --mt-deve: #8a2916;
+  --mt-deve-fundo: #fbe3dc;
+  --mt-receber: #3f6b10;
+  --mt-sucesso: #3f6b10;
+  --mt-aviso: #e9a93a;
+  --mt-notificacao: #d9553f;
+  --mt-estrela: #e9a93a;
+  --mt-estrela-vazia: #d6d6ce;
+  --mt-online: #a9c23a;
+  --mt-rosa-curtida: #d9553f;
 
   /* ---------- Semânticas: superfície ---------- */
   --cor-fundo-pagina: var(--mt-nevoa);
-  --cor-superficie: var(--mt-branco);
+  --cor-superficie: var(--mt-surface);
   --cor-superficie-hover: var(--mt-nevoa);
   --cor-superficie-selecionada: var(--mt-lavanda-clara);
   --cor-borda: var(--mt-linha);
@@ -61,8 +79,8 @@
   --cor-texto-primario: var(--mt-tinta);
   --cor-texto-secundario: var(--mt-ardosia);
   --cor-texto-terciario: var(--mt-ardosia-clara);
-  --cor-texto-sobre-acao: #ffffff;
-  --cor-texto-sobre-lima: var(--mt-tinta);
+  --cor-texto-sobre-acao: var(--mt-branco);
+  --cor-texto-sobre-lima: var(--mt-on-accent);
   --cor-texto-desabilitado: var(--mt-ardosia-clara);
 
   /* ---------- Semânticas: ação ---------- */
@@ -77,12 +95,19 @@
   --cor-sucesso-fundo: var(--mt-lima-suave-fundo);
   --cor-erro-texto: var(--mt-erro);
   --cor-erro-fundo: var(--mt-deve-fundo);
-  --cor-aviso-texto: #8a5a00;
-  --cor-aviso-fundo: #fff2d6;
+  --cor-aviso-texto: var(--mt-on-sand-tint);
+  --cor-aviso-fundo: var(--mt-sand-tint);
   --cor-info-texto: var(--mt-roxo);
   --cor-info-fundo: var(--mt-lavanda);
   --cor-neutro-texto: var(--mt-ardosia);
   --cor-neutro-fundo: var(--mt-nevoa);
+
+  /* ---------- Degradês (só em cards/capas — nunca botão, texto ou fundo de tela) ---------- */
+  --grad-sunrise: linear-gradient(135deg, #e3ee8b, #f3d79b 55%, #efa997);
+  --grad-lagoon: linear-gradient(135deg, #bfd9f2, #e3ee8b 60%, #f3d79b);
+  --grad-peach: linear-gradient(135deg, #f3d79b, #efa997);
+  --grad-dusk: linear-gradient(135deg, #efa997, #bfd9f2);
+  --grad-meadow: linear-gradient(135deg, #e3ee8b, #c5cec8);
 
   /* ---------- Tipografia ---------- */
   --fonte-display: 'Instrument Serif', Georgia, serif;
@@ -96,6 +121,7 @@
   --tipo-h2-tracking: -0.025em;
   --tipo-h3-tam: 16px;
   --tipo-h3-peso: 700;
+  --tipo-h3-tracking: -0.01em;
   --tipo-corpo-tam: 15px;
   --tipo-corpo-altura: 1.45;
   --tipo-sm-tam: 13px;
@@ -121,25 +147,30 @@
   --esp-32: 32px;
   --esp-40: 40px;
 
-  /* ---------- Raios ---------- */
+  /* ---------- Raios (escala de 6 valores do design system: xs/sm/md/lg/xl/pill) ---------- */
   --raio-pilula: 999px;
   --raio-etiqueta: 8px;
   --raio-campo: 16px;
   --raio-botao-icone: 999px;
-  --raio-cartao: 20px;
+  --raio-cartao: 16px;
   --raio-cartao-lista: 24px;
   --raio-folha: 30px;
+  --raio-toast: 16px;
 
   /* ---------- Sombras ---------- */
-  --sombra-cartao: 0 1px 2px rgba(21, 18, 46, 0.05), 0 12px 32px rgba(21, 18, 46, 0.07);
-  --sombra-flutuante: 0 12px 28px rgba(21, 18, 46, 0.3);
+  --sombra-cartao: 0 1px 2px rgba(28, 27, 25, 0.05), 0 12px 32px rgba(28, 27, 25, 0.08);
+  --sombra-elevada: 0 1px 3px rgba(28, 27, 25, 0.12);
+  --sombra-flutuante: 0 12px 28px rgba(28, 27, 25, 0.3);
   --sombra-cta: 0 14px 30px rgba(43, 32, 127, 0.25);
   --sombra-icone-bloco: 0 4px 10px rgba(43, 32, 127, 0.18);
-  --sombra-folha: 0 -16px 48px rgba(21, 18, 46, 0.2);
+  --sombra-folha: 0 -16px 48px rgba(28, 27, 25, 0.2);
   --anel-foco: 0 0 0 4px var(--cor-halo-foco);
 
-  /* ---------- Movimento ---------- */
-  --easing-padrao: cubic-bezier(0.32, 0.72, 0, 1);
+  /* ---------- Movimento (DESIGN.md §Motion: ease/out/spring) ---------- */
+  --easing-padrao: cubic-bezier(0.32, 0.72, 0, 1); /* "ease": entrada de telas, folhas, transições de layout */
+  --easing-saida: cubic-bezier(0.2, 0.8, 0.2, 1); /* "out": feedback de toque, cor, saídas curtas */
+  --easing-mola: cubic-bezier(0.3, 1.5, 0.5, 1); /* "spring": pop de check/confirmação */
+  --escala-toque: 0.96;
   --duracao-rapida: 120ms;
   --duracao-padrao: 200ms;
   --duracao-lenta: 320ms;
@@ -179,6 +210,8 @@ body {
   font-size: var(--tipo-corpo-tam);
   line-height: var(--tipo-corpo-altura);
   -webkit-font-smoothing: antialiased;
+  scrollbar-color: var(--mt-ardosia-clara) transparent;
+  scrollbar-width: thin;
 }
 
 *,
@@ -190,4 +223,24 @@ body {
 :focus-visible {
   outline: 2px solid var(--cor-borda-foco);
   outline-offset: 2px;
+}
+
+/* Superfícies do browser que também carregam a marca (impeccable craft-floor). */
+::selection {
+  background: var(--mt-lavanda);
+  color: var(--cor-texto-primario);
+}
+
+input,
+textarea {
+  caret-color: var(--cor-acao);
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--cor-acao);
+  cursor: pointer;
+  flex-shrink: 0;
 }

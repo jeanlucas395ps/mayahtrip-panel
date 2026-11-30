@@ -17,9 +17,10 @@
   align-items: center;
   gap: var(--esp-16);
   background: var(--mt-tinta);
-  color: #fff;
-  padding: var(--esp-12) var(--esp-16);
-  border-radius: var(--raio-campo);
+  color: var(--mt-branco);
+  min-height: 48px;
+  padding: var(--esp-10) var(--esp-10) var(--esp-10) var(--esp-16);
+  border-radius: var(--raio-toast);
   box-shadow: var(--sombra-flutuante);
   font-size: var(--tipo-sm-tam);
   font-weight: 600;

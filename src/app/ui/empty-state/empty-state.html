@@ -1,4 +1,4 @@
-<div class="vazio__icone"><ng-content select="[icone]" /></div>
+<img class="vazio__ilustracao" [src]="urlIlustracao()" alt="" />
 <p class="vazio__titulo">{{ titulo() }}</p>
 @if (descricao()) {
   <p class="vazio__descricao">{{ descricao() }}</p>

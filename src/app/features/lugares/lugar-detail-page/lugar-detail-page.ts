@@ -9,6 +9,7 @@ import { Button } from '../../../ui/button/button';
 import { Card } from '../../../ui/card/card';
 import { EmptyState } from '../../../ui/empty-state/empty-state';
 import { FormField } from '../../../ui/form-field/form-field';
+import { Icon } from '../../../ui/icon/icon';
 import { ToastService } from '../../../ui/toast/toast.service';
 import {
   LugaresApiService,
@@ -30,7 +31,7 @@ const LOCALES: IdiomaCatalogo[] = ['pt-BR', 'en', 'es'];
 
 @Component({
   selector: 'app-lugar-detail-page',
-  imports: [ReactiveFormsModule, RouterLink, Card, Button, FormField, EmptyState, Badge],
+  imports: [ReactiveFormsModule, RouterLink, Card, Button, FormField, EmptyState, Badge, Icon],
   templateUrl: './lugar-detail-page.html',
   styleUrl: './lugar-detail-page.css',
 })

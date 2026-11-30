@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 
-const PALETA = ['#2b207f', '#ff8a5b', '#5bc0eb', '#7cc243', '#f2b84b'] as const;
+const PALETA = ['var(--mt-roxo)', 'var(--mt-notificacao)', 'var(--mt-on-sky-tint)', 'var(--mt-sucesso)', 'var(--mt-on-sand-tint)'] as const;
 
 function corPara(texto: string): string {
   let soma = 0;

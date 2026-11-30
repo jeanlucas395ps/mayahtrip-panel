@@ -6,13 +6,15 @@
 @if (carregando()) {
   <div class="carregando"><mt-spinner [tamanho]="32" /></div>
 } @else if (categorias.length === 0) {
-  <mt-empty-state [titulo]="i18n.t('mala.vazioTitulo')" />
+  <mt-empty-state [titulo]="i18n.t('mala.vazioTitulo')" icone="bolsa" />
 } @else {
   <div class="categorias">
     @for (categoria of categorias.controls; track categoria.controls.id.value) {
       <mt-card [formGroup]="categoria" class="categoria">
         <div class="categoria__cabecalho" (click)="alternarExpandida(categoria.controls.id.value)">
-          <button type="button" class="expandir">{{ expandidas().has(categoria.controls.id.value) ? '▾' : '▸' }}</button>
+          <button type="button" class="expandir" [class.expandir--aberto]="expandidas().has(categoria.controls.id.value)">
+            <mt-icon nome="cheveron-baixo" [tamanho]="16" />
+          </button>
           <input type="text" class="categoria__nome" formControlName="name" (click)="$event.stopPropagation()" />
           <mt-badge [tom]="categoria.controls.isActive.value ? 'sucesso' : 'neutro'">
             {{ categoria.controls.isActive.value ? i18n.t('comum.ativo') : i18n.t('comum.inativo') }}

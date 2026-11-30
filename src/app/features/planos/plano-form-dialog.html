@@ -51,7 +51,7 @@
         <div class="linha-feature" [formGroup]="grupo">
           <input type="text" formControlName="key" [placeholder]="i18n.t('planos.campoFeatureChave')" />
           <input type="text" formControlName="value" [placeholder]="i18n.t('planos.campoFeatureValor')" />
-          <button type="button" class="remover" (click)="removerFeature($index)">×</button>
+          <button type="button" class="remover" (click)="removerFeature($index)"><mt-icon nome="fechar" [tamanho]="14" /></button>
         </div>
       }
     </div>

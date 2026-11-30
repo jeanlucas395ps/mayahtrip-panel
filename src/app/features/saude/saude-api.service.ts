@@ -5,7 +5,14 @@ import { API_ADMIN } from '../../core/http/api-base';
 export type StatusServico = 'saudavel' | 'degradado' | 'fora';
 
 export interface ServicoSaude {
-  name: 'api' | 'postgres' | 'redis' | 'kafka' | 'nginx';
+  name: string;
+  status: StatusServico;
+  detail: string | null;
+}
+
+export interface FluxoSaude {
+  id: string;
+  name: string;
   status: StatusServico;
   detail: string | null;
 }
@@ -37,6 +44,9 @@ export interface Saude {
   integration: IntegracaoSaude[];
   apiErrors: unknown[];
   integrationFailures: FalhaIntegracao[];
+  /** Fluxos de produto (Places, Maya, Asaas, e-mail…). */
+  flows?: FluxoSaude[];
+  workers?: Record<string, string>;
 }
 
 /** `PANEL/18-saude.md` — `/v1/admin/platform/health`. */

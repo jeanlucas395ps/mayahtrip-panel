@@ -4,7 +4,7 @@
   gap: var(--esp-4);
   height: 24px;
   padding: 0 var(--esp-10);
-  border-radius: var(--raio-pilula);
+  border-radius: var(--raio-etiqueta);
   font-size: var(--tipo-xs-tam);
   font-weight: 700;
   background: var(--cor-neutro-fundo);

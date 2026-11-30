@@ -9,13 +9,14 @@ import { Button } from '../../../ui/button/button';
 import { Card } from '../../../ui/card/card';
 import { EmptyState } from '../../../ui/empty-state/empty-state';
 import { FormField } from '../../../ui/form-field/form-field';
+import { Icon } from '../../../ui/icon/icon';
 import { ToastService } from '../../../ui/toast/toast.service';
 import { GeografiaApiService, type Cidade, type Pais } from '../geografia-api.service';
 import { GeografiaCacheService } from '../geografia-cache.service';
 
 @Component({
   selector: 'app-cidade-detail-page',
-  imports: [ReactiveFormsModule, RouterLink, Card, Button, FormField, EmptyState, Badge],
+  imports: [ReactiveFormsModule, RouterLink, Card, Button, FormField, EmptyState, Badge, Icon],
   templateUrl: './cidade-detail-page.html',
   styleUrl: './cidade-detail-page.css',
 })

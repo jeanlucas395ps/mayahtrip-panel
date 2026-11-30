@@ -7,7 +7,7 @@
 </div>
 
 <mt-card [semPadding]="true">
-  <mt-data-table [colunas]="colunas" [linhas]="planos()" [carregando]="carregando()" [tituloVazio]="i18n.t('planos.vazioTitulo')">
+  <mt-data-table [colunas]="colunas" [linhas]="planos()" [carregando]="carregando()" [tituloVazio]="i18n.t('planos.vazioTitulo')" iconeVazio="etiqueta">
     <ng-template #acoesLinha let-plano>
       <div class="linha-acoes">
         <mt-badge [tom]="plano.isActive ? 'sucesso' : 'neutro'">{{ plano.isActive ? i18n.t('comum.ativo') : i18n.t('comum.inativo') }}</mt-badge>

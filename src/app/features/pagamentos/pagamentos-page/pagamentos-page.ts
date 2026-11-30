@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { TranslationService } from '../../../core/i18n/translation.service';
 import { mensagemDoErro } from '../../../core/http/erro';
@@ -7,6 +7,8 @@ import { Badge, type TomBadge } from '../../../ui/badge/badge';
 import { Button } from '../../../ui/button/button';
 import { Card } from '../../../ui/card/card';
 import { DataTable, type ColunaTabela } from '../../../ui/data-table/data-table';
+import { Icon } from '../../../ui/icon/icon';
+import { StatCard } from '../../../ui/stat-card/stat-card';
 import { ToastService } from '../../../ui/toast/toast.service';
 import { PagamentosApiService, type Pagamento } from '../pagamentos-api.service';
 
@@ -14,7 +16,7 @@ const TOM_POR_STATUS: Record<string, TomBadge> = { paid: 'sucesso', pending: 'av
 
 @Component({
   selector: 'app-pagamentos-page',
-  imports: [ReactiveFormsModule, Card, DataTable, Badge, Button],
+  imports: [ReactiveFormsModule, Card, DataTable, Badge, Button, StatCard, Icon],
   templateUrl: './pagamentos-page.html',
   styleUrl: './pagamentos-page.css',
 })
@@ -26,6 +28,13 @@ export class PagamentosPage implements OnInit {
 
   protected readonly carregando = signal(true);
   protected readonly pagamentos = signal<Pagamento[]>([]);
+
+  // KPIs refletem o resultado filtrado atual (não um total global — a lista de
+  // pagamentos pode crescer sem limite, então não buscamos tudo só pra somar).
+  protected readonly totalPago = computed(() => this.pagamentos().filter((p) => p.status === 'paid').length);
+  protected readonly totalPendente = computed(() => this.pagamentos().filter((p) => p.status === 'pending').length);
+  protected readonly totalFalhou = computed(() => this.pagamentos().filter((p) => p.status === 'failed').length);
+  protected readonly totalEstornado = computed(() => this.pagamentos().filter((p) => p.status === 'refunded').length);
 
   protected readonly filtros = this.fb.nonNullable.group({
     status: [''],

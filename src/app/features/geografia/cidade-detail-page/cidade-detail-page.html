@@ -1,6 +1,6 @@
 @if (naoEncontrado()) {
   <mt-card>
-    <mt-empty-state [titulo]="i18n.t('geo.naoEncontrado')">
+    <mt-empty-state [titulo]="i18n.t('geo.naoEncontrado')" icone="globo">
       <a acao [routerLink]="['/geografia/cidades']">
         <mt-button variante="contorno">{{ i18n.t('geo.voltarParaLista') }}</mt-button>
       </a>
@@ -45,7 +45,7 @@
             @if (paisEscolhido(); as pais) {
               <span class="chip-pais">
                 {{ pais.name }}
-                <button type="button" (click)="paisEscolhido.set(null)">×</button>
+                <button type="button" (click)="paisEscolhido.set(null)"><mt-icon nome="fechar" [tamanho]="14" /></button>
               </span>
             } @else {
               <input type="text" [value]="buscaPais()" (input)="aoDigitarPais($any($event.target).value)" [placeholder]="i18n.t('geo.buscarPais')" />

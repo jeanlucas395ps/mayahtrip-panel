@@ -3,6 +3,21 @@
   <p class="pagina__subtitulo">{{ i18n.t('assinaturas.subtitulo') }}</p>
 </div>
 
+<div class="grade-totais">
+  <mt-stat-card [rotulo]="i18n.t('assinaturas.kpiAtivas')" [valor]="totalAtivas()" tom="roxo">
+    <mt-icon icone nome="estrela-preenchida" />
+  </mt-stat-card>
+  <mt-stat-card [rotulo]="i18n.t('assinaturas.kpiTeste')" [valor]="totalTeste()">
+    <mt-icon icone nome="relogio" />
+  </mt-stat-card>
+  <mt-stat-card [rotulo]="i18n.t('assinaturas.kpiAtraso')" [valor]="totalAtraso()">
+    <mt-icon icone nome="pulso" />
+  </mt-stat-card>
+  <mt-stat-card [rotulo]="i18n.t('assinaturas.kpiCanceladas')" [valor]="totalCanceladas()">
+    <mt-icon icone nome="desfazer" />
+  </mt-stat-card>
+</div>
+
 <mt-card class="filtros">
   <form [formGroup]="filtros" (ngSubmit)="carregar()" novalidate>
     <input type="text" formControlName="email" [placeholder]="i18n.t('assinaturas.filtroEmail')" />
@@ -16,7 +31,7 @@
 </mt-card>
 
 <mt-card [semPadding]="true">
-  <mt-data-table [colunas]="colunas" [linhas]="assinaturas()" [carregando]="carregando()" [tituloVazio]="i18n.t('assinaturas.vazioTitulo')">
+  <mt-data-table [colunas]="colunas" [linhas]="assinaturas()" [carregando]="carregando()" [tituloVazio]="i18n.t('assinaturas.vazioTitulo')" iconeVazio="repetir">
     <ng-template #acoesLinha let-a>
       <div class="linha-acoes">
         @if (a.coupon) {

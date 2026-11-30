@@ -7,13 +7,14 @@ import { Badge } from '../../../ui/badge/badge';
 import { Button } from '../../../ui/button/button';
 import { Card } from '../../../ui/card/card';
 import { EmptyState } from '../../../ui/empty-state/empty-state';
+import { Icon } from '../../../ui/icon/icon';
 import { Spinner } from '../../../ui/spinner/spinner';
 import { ToastService } from '../../../ui/toast/toast.service';
 import { MalaApiService, type CategoriaDaMala } from '../mala-api.service';
 
 @Component({
   selector: 'app-mala-page',
-  imports: [ReactiveFormsModule, Card, Badge, Button, EmptyState, Spinner],
+  imports: [ReactiveFormsModule, Card, Badge, Button, EmptyState, Spinner, Icon],
   templateUrl: './mala-page.html',
   styleUrl: './mala-page.css',
 })

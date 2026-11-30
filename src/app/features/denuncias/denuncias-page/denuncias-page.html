@@ -13,7 +13,7 @@
 </div>
 
 <mt-card [semPadding]="true">
-  <mt-data-table [colunas]="colunas" [linhas]="denuncias()" [carregando]="carregando()" [tituloVazio]="i18n.t('denuncias.vazioTitulo')">
+  <mt-data-table [colunas]="colunas" [linhas]="denuncias()" [carregando]="carregando()" [tituloVazio]="i18n.t('denuncias.vazioTitulo')" iconeVazio="bandeira">
     <ng-template #acoesLinha let-denuncia>
       <div class="linha-acoes">
         <mt-badge [tom]="tomDoStatus(denuncia.status)">{{ rotuloDoStatus(denuncia.status) }}</mt-badge>

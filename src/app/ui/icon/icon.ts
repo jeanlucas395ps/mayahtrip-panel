@@ -13,6 +13,8 @@ export type NomeIcone =
   | 'mala'
   | 'usuario'
   | 'estrela'
+  | 'estrela-preenchida'
+  | 'curtida'
   | 'pino'
   | 'globo'
   | 'imagem'
@@ -41,7 +43,12 @@ export type NomeIcone =
   selector: 'mt-icon',
   templateUrl: './icon.html',
   styleUrl: './icon.css',
+  host: {
+    '[style.width.px]': 'tamanho()',
+    '[style.height.px]': 'tamanho()',
+  },
 })
 export class Icon {
   readonly nome = input.required<NomeIcone>();
+  readonly tamanho = input(20);
 }

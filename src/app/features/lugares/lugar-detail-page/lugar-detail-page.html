@@ -1,6 +1,6 @@
 @if (naoEncontrado()) {
   <mt-card>
-    <mt-empty-state [titulo]="i18n.t('lugares.vazioTitulo')">
+    <mt-empty-state [titulo]="i18n.t('lugares.vazioTitulo')" icone="pino">
       <a acao [routerLink]="['/lugares']">
         <mt-button variante="contorno">{{ i18n.t('geo.voltarParaLista') }}</mt-button>
       </a>
@@ -12,7 +12,7 @@
     @if (lugar(); as l) {
       <mt-badge [tom]="l.status === 'active' ? 'sucesso' : 'neutro'">{{ i18n.t('lugares.status' + (l.status === 'active' ? 'Active' : 'Archived')) }}</mt-badge>
       @if (l.totalReviews > 0) {
-        <span class="avaliacoes">★ {{ l.averageRating }} ({{ l.totalReviews }} {{ i18n.t('lugares.avaliacoes') }})</span>
+        <span class="avaliacoes"><mt-icon nome="estrela-preenchida" [tamanho]="14" />{{ l.averageRating }} ({{ l.totalReviews }} {{ i18n.t('lugares.avaliacoes') }})</span>
       }
     }
   </div>
@@ -36,9 +36,9 @@
       <mt-form-field [rotulo]="i18n.t('lugares.campoCidade')">
         <div class="seletor-cidade">
           @if (cidadeEscolhida(); as c) {
-            <span class="chip">{{ c.nome }} <button type="button" (click)="limparCidade()">×</button></span>
+            <span class="chip">{{ c.nome }} <button type="button" (click)="limparCidade()"><mt-icon nome="fechar" [tamanho]="14" /></button></span>
           } @else if (cidadeIdAtualSemNome(); as idAtual) {
-            <span class="chip chip--neutro">ID {{ idAtual }} <button type="button" (click)="limparCidade()">×</button></span>
+            <span class="chip chip--neutro">ID {{ idAtual }} <button type="button" (click)="limparCidade()"><mt-icon nome="fechar" [tamanho]="14" /></button></span>
           } @else {
             <input type="text" [value]="buscaCidade()" (input)="aoDigitarCidade($any($event.target).value)" placeholder="Buscar cidade" />
             @if (candidatosCidade().length) {
@@ -115,7 +115,7 @@
           <input type="text" formControlName="line1" [placeholder]="i18n.t('lugares.campoLinha1')" />
           <input type="text" formControlName="neighborhood" [placeholder]="i18n.t('lugares.campoBairro')" />
           <input type="text" formControlName="postalCode" [placeholder]="i18n.t('lugares.campoCep')" />
-          <button type="button" class="remover" (click)="removerEndereco($index)">×</button>
+          <button type="button" class="remover" (click)="removerEndereco($index)"><mt-icon nome="fechar" [tamanho]="14" /></button>
         </div>
       }
     </mt-card>
@@ -135,7 +135,7 @@
           <input type="time" formControlName="openingTime" />
           <input type="time" formControlName="closingTime" />
           <label class="check-inline"><input type="checkbox" formControlName="isClosed" /> {{ i18n.t('lugares.campoFechado') }}</label>
-          <button type="button" class="remover" (click)="removerHorario($index)">×</button>
+          <button type="button" class="remover" (click)="removerHorario($index)"><mt-icon nome="fechar" [tamanho]="14" /></button>
         </div>
       }
     </mt-card>
@@ -151,7 +151,7 @@
           <input type="number" formControlName="priceLevel" [placeholder]="i18n.t('lugares.campoNivelPreco')" min="0" max="4" />
           <input type="number" formControlName="minimumPrice" [placeholder]="i18n.t('lugares.campoPrecoMin')" />
           <input type="number" formControlName="maximumPrice" [placeholder]="i18n.t('lugares.campoPrecoMax')" />
-          <button type="button" class="remover" (click)="removerPreco($index)">×</button>
+          <button type="button" class="remover" (click)="removerPreco($index)"><mt-icon nome="fechar" [tamanho]="14" /></button>
         </div>
       }
     </mt-card>
@@ -166,7 +166,7 @@
           <input type="number" formControlName="recommendedDurationMinutes" [placeholder]="i18n.t('lugares.campoDuracaoMin')" />
           <input type="text" formControlName="bestTimeToVisit" [placeholder]="i18n.t('lugares.campoMelhorHorario')" />
           <input type="text" formControlName="accessibilityInformation" [placeholder]="i18n.t('lugares.campoAcessibilidade')" />
-          <button type="button" class="remover" (click)="removerVisita($index)">×</button>
+          <button type="button" class="remover" (click)="removerVisita($index)"><mt-icon nome="fechar" [tamanho]="14" /></button>
         </div>
       }
     </mt-card>
@@ -181,7 +181,7 @@
           <input type="text" formControlName="provider" [placeholder]="i18n.t('lugares.campoProvedor')" />
           <input type="text" formControlName="externalId" [placeholder]="i18n.t('lugares.campoIdExterno')" />
           <input type="text" formControlName="externalUrl" [placeholder]="i18n.t('lugares.campoUrlExterna')" />
-          <button type="button" class="remover" (click)="removerReferencia($index)">×</button>
+          <button type="button" class="remover" (click)="removerReferencia($index)"><mt-icon nome="fechar" [tamanho]="14" /></button>
         </div>
       }
     </mt-card>
@@ -194,7 +194,7 @@
         @for (midia of lugar()?.media ?? []; track midia.id) {
           <div class="midia">
             <img [src]="urlMidia(midia.id)" [alt]="midia.attribution ?? ''" />
-            <button type="button" class="midia__remover" (click)="removerMidia(midia.id)">×</button>
+            <button type="button" class="midia__remover" (click)="removerMidia(midia.id)"><mt-icon nome="fechar" [tamanho]="14" /></button>
           </div>
         }
         <label class="midia midia--upload">

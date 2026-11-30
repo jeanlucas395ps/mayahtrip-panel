@@ -42,7 +42,7 @@
 .idioma__opcao--ativa {
   background: var(--cor-superficie);
   color: var(--cor-acao);
-  box-shadow: 0 1px 2px rgba(21, 18, 46, 0.08);
+  box-shadow: 0 1px 2px rgba(28, 27, 25, 0.08);
 }
 
 .conta {

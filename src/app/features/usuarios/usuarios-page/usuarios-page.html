@@ -52,7 +52,7 @@
 </mt-card>
 
 <mt-card [semPadding]="true">
-  <mt-data-table [colunas]="colunas" [linhas]="usuarios()" [carregando]="carregando()" [tituloVazio]="i18n.t('usuarios.vazioTitulo')" (linhaClicada)="abrirFicha($event)">
+  <mt-data-table [colunas]="colunas" [linhas]="usuarios()" [carregando]="carregando()" [tituloVazio]="i18n.t('usuarios.vazioTitulo')" iconeVazio="usuario" [clicavel]="true" (linhaClicada)="abrirFicha($event)">
     <ng-template #acoesLinha let-usuario>
       <mt-badge [tom]="tomDoStatus(usuario.status)">{{ rotuloDoStatus(usuario.status) }}</mt-badge>
     </ng-template>

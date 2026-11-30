@@ -3,6 +3,22 @@
   <p class="pagina__subtitulo">{{ i18n.t('pagamentos.subtitulo') }}</p>
 </div>
 
+<div class="grade-totais">
+  <mt-stat-card [rotulo]="i18n.t('pagamentos.kpiPago')" [valor]="totalPago()" tom="roxo">
+    <mt-icon icone nome="estrela-preenchida" />
+  </mt-stat-card>
+  <mt-stat-card [rotulo]="i18n.t('pagamentos.kpiPendente')" [valor]="totalPendente()">
+    <mt-icon icone nome="relogio" />
+  </mt-stat-card>
+  <mt-stat-card [rotulo]="i18n.t('pagamentos.kpiFalhou')" [valor]="totalFalhou()">
+    <mt-icon icone nome="pulso" />
+  </mt-stat-card>
+  <mt-stat-card [rotulo]="i18n.t('pagamentos.kpiEstornado')" [valor]="totalEstornado()">
+    <mt-icon icone nome="desfazer" />
+  </mt-stat-card>
+</div>
+<p class="kpis__nota">{{ i18n.t('pagamentos.kpiNota') }}</p>
+
 <mt-card class="filtros">
   <form [formGroup]="filtros" (ngSubmit)="carregar()" novalidate>
     <input type="text" formControlName="status" [placeholder]="i18n.t('pagamentos.filtroStatus')" />
@@ -14,7 +30,7 @@
 </mt-card>
 
 <mt-card [semPadding]="true">
-  <mt-data-table [colunas]="colunas" [linhas]="pagamentos()" [carregando]="carregando()" [tituloVazio]="i18n.t('pagamentos.vazioTitulo')">
+  <mt-data-table [colunas]="colunas" [linhas]="pagamentos()" [carregando]="carregando()" [tituloVazio]="i18n.t('pagamentos.vazioTitulo')" iconeVazio="cartao">
     <ng-template #acoesLinha let-p>
       <mt-badge [tom]="tomDoStatus(p.status)">{{ p.status }}</mt-badge>
     </ng-template>
