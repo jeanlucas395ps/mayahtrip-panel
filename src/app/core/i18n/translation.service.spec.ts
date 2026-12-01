@@ -12,6 +12,8 @@ describe('TranslationService', () => {
 
   it('resolve uma chave conhecida no idioma padrão (pt-BR)', () => {
     const servico = TestBed.inject(TranslationService);
+    // CI/ubuntu pode iniciar com locale do runner (en); força o padrão do produto.
+    servico.definirLocale('pt-BR');
     expect(servico.t('comum.salvar')).toBe('Salvar');
   });
 
