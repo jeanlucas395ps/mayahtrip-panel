@@ -35,7 +35,6 @@ export type NomeIcone =
   | 'sair'
   | 'cheveron-baixo'
   | 'cheveron-esquerda'
-  | 'menu'
   | 'busca'
   | 'fechar';
 

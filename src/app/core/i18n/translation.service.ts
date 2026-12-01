@@ -14,6 +14,7 @@ import { DICIONARIO_CUPONS } from './dicionarios/cupons';
 import { DICIONARIO_DENUNCIAS } from './dicionarios/denuncias';
 import { DICIONARIO_ESTORNO } from './dicionarios/estorno';
 import { DICIONARIO_EXPIRACAO } from './dicionarios/expiracao';
+import { DICIONARIO_CACHE } from './dicionarios/cache';
 import { DICIONARIO_FILAS } from './dicionarios/filas';
 import { DICIONARIO_FINANCEIRO } from './dicionarios/financeiro';
 import { DICIONARIO_HUB_CONTEUDO } from './dicionarios/hub-conteudo';
@@ -61,6 +62,7 @@ const DICIONARIOS: Dicionario[] = [
   DICIONARIO_MALA,
   DICIONARIO_HUB_CONTEUDO,
   DICIONARIO_FILAS,
+  DICIONARIO_CACHE,
   DICIONARIO_SAUDE,
   DICIONARIO_AJUSTES,
 ];

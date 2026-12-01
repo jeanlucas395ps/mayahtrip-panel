@@ -12,7 +12,7 @@ import { CHAVE_TOKEN_SESSAO, authFeature, selectCarregando, selectEmail, selectE
 import { selectEstaAutenticado } from './auth/auth.selectors';
 import { UiActions } from './ui/ui.actions';
 import { UiEffects } from './ui/ui.effects';
-import { selectBarraLateralRecolhida, selectLocale, uiFeature } from './ui/ui.reducer';
+import { selectLocale, uiFeature } from './ui/ui.reducer';
 
 function montar() {
   sessionStorage.clear();
@@ -73,10 +73,8 @@ describe('estado de autenticação', () => {
 describe('estado de UI', () => {
   beforeEach(() => localStorage.clear());
 
-  it('alterna a barra lateral e troca o idioma persistindo a escolha', () => {
+  it('troca o idioma persistindo a escolha', () => {
     const { store } = montar();
-    store.dispatch(UiActions.barraLateralAlternada());
-    expect(store.selectSignal(selectBarraLateralRecolhida)()).toBe(true);
     store.dispatch(UiActions.idiomaDefinido({ locale: 'es' }));
     expect(store.selectSignal(selectLocale)()).toBe('es');
     expect(lerLocaleArmazenado()).toBe('es');

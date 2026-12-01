@@ -153,6 +153,11 @@ export const routes: Routes = [
         data: { titulo: 'filas.titulo' },
       },
       {
+        path: 'cache',
+        loadComponent: () => import('./features/cache/cache-page/cache-page').then((m) => m.CachePage),
+        data: { titulo: 'cache.titulo' },
+      },
+      {
         path: 'saude',
         loadComponent: () => import('./features/saude/saude-page/saude-page').then((m) => m.SaudePage),
         data: { titulo: 'saude.titulo' },

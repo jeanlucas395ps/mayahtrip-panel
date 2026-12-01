@@ -127,7 +127,7 @@ describe('kit de UI', () => {
   it('desenha todos os ícones da navegação e os demais', () => {
     configurar();
     const nomes = new Set<NomeIcone>(NAV.flatMap((g) => g.itens.map((i) => i.icone)));
-    ['curtida', 'estrela-preenchida', 'cheveron-baixo', 'cheveron-esquerda', 'menu', 'busca', 'fechar', 'sair', 'inicio'].forEach((n) => nomes.add(n as NomeIcone));
+    ['curtida', 'estrela-preenchida', 'cheveron-baixo', 'cheveron-esquerda', 'busca', 'fechar', 'sair', 'inicio'].forEach((n) => nomes.add(n as NomeIcone));
     for (const nome of nomes) {
       const fx = TestBed.createComponent(Icon);
       fx.componentRef.setInput('nome', nome);

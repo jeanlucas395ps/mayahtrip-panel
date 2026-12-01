@@ -10,14 +10,14 @@ import { authFeature } from '../app/core/state/auth/auth.reducer';
 import { uiFeature } from '../app/core/state/ui/ui.reducer';
 import { ModalService } from '../app/ui/modal/modal.service';
 
-export function modalFalso(confirmar = true, resultadoAbrir: unknown = undefined) {
+function modalFalso(confirmar = true, resultadoAbrir: unknown = undefined) {
   return {
     confirmar: vi.fn().mockResolvedValue(confirmar),
     abrir: vi.fn().mockReturnValue({ closed: of(resultadoAbrir) }),
   };
 }
 
-export function provedoresBase(extras: (Provider | EnvironmentProviders)[] = []): (Provider | EnvironmentProviders)[] {
+function provedoresBase(extras: (Provider | EnvironmentProviders)[] = []): (Provider | EnvironmentProviders)[] {
   return [
     provideHttpClient(),
     provideHttpClientTesting(),
@@ -32,14 +32,14 @@ export function configurar(extras: (Provider | EnvironmentProviders)[] = []) {
   return TestBed.inject(HttpTestingController);
 }
 
-export function comModal(extras: (Provider | EnvironmentProviders)[] = [], confirmar = true, resultadoAbrir: unknown = undefined) {
+function comModal(extras: (Provider | EnvironmentProviders)[] = [], confirmar = true, resultadoAbrir: unknown = undefined) {
   const modal = modalFalso(confirmar, resultadoAbrir);
   const http = configurar([{ provide: ModalService, useValue: modal }, ...extras]);
   return { http, modal };
 }
 
 /** Responde a todas as requisições pendentes (inclusive as encadeadas) com `corpo(url)`. */
-export function responderTodas(http: HttpTestingController, corpo: (url: string, metodo: string) => unknown = () => []): number {
+function responderTodas(http: HttpTestingController, corpo: (url: string, metodo: string) => unknown = () => []): number {
   let total = 0;
   for (let rodada = 0; rodada < 10; rodada++) {
     const pendentes = http.match(() => true);
@@ -52,13 +52,13 @@ export function responderTodas(http: HttpTestingController, corpo: (url: string,
   return total;
 }
 
-export function falharTodas(http: HttpTestingController, status = 500, corpo: unknown = { message: 'falhou' }): number {
+function falharTodas(http: HttpTestingController, status = 500, corpo: unknown = { message: 'falhou' }): number {
   const pendentes = http.match(() => true);
   for (const req of pendentes) req.flush(corpo as object, { status, statusText: 'erro' });
   return pendentes.length;
 }
 
-export async function montar<T>(tipo: Type<T>, http: HttpTestingController, corpo?: (url: string, metodo: string) => unknown) {
+async function montar<T>(tipo: Type<T>, http: HttpTestingController, corpo?: (url: string, metodo: string) => unknown) {
   const fixture = TestBed.createComponent(tipo);
   fixture.detectChanges();
   responderTodas(http, corpo);

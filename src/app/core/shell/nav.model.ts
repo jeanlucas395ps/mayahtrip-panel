@@ -59,6 +59,7 @@ export const NAV: readonly GrupoNav[] = [
     tituloChave: 'shell.grupoSistema',
     itens: [
       { rotuloChave: 'shell.navFilas', rota: '/filas', icone: 'camadas' },
+      { rotuloChave: 'shell.navCache', rota: '/cache', icone: 'lista' },
       { rotuloChave: 'shell.navAjustes', rota: '/ajustes', icone: 'controles' },
     ],
   },

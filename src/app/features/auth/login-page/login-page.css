@@ -18,10 +18,57 @@
   flex-direction: column;
   justify-content: space-between;
   padding: var(--esp-40);
-  background:
-    radial-gradient(120% 90% at 85% 0%, rgba(43, 32, 127, 0.55), transparent 55%),
-    var(--mt-noite-splash);
   color: var(--mt-branco);
+}
+
+/* Foto real de destino (mesmo ativo do carrossel de login do app) no lugar
+   da ilustração abstrata — leitura mais próxima de `AuthSheet` e da
+   fotografia editorial de mayahtrip.com. Zoom lento tipo Ken Burns. */
+.heroi__foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: login-kenburns 16s ease-in-out infinite alternate;
+}
+
+/* Véu escuro — topo mais claro (logo em cima), base mais escura (texto do
+   slogan em baixo), como o `AuthSheet` do design system pede. */
+.heroi__veu {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(18, 15, 42, 0.55) 0%, rgba(18, 15, 42, 0.22) 55%, rgba(18, 15, 42, 0.92) 95%);
+}
+
+/* Entrada em cascata do lado da marca e do formulário (`DESIGN.md` §Motion:
+   "rise" de 14px, curva padrão). Zera com `prefers-reduced-motion` abaixo. */
+.heroi__entra {
+  position: relative;
+  z-index: 1;
+  animation: login-subir 500ms var(--easing-padrao) both;
+}
+
+.heroi__entra--1 { animation-delay: 60ms; }
+.heroi__entra--2 { animation-delay: 120ms; }
+.heroi__entra--3 { animation-delay: 180ms; }
+.heroi__entra--4 { animation-delay: 240ms; }
+
+@keyframes login-subir {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes login-kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroi__foto,
+  .heroi__entra {
+    animation: none;
+  }
 }
 
 .heroi__marca {
@@ -59,49 +106,6 @@
   font-size: var(--tipo-corpo-tam);
   line-height: var(--tipo-corpo-altura);
   color: var(--mt-lavanda-texto);
-}
-
-.heroi__rota {
-  width: 100%;
-  height: auto;
-  margin-top: var(--esp-32);
-}
-
-.heroi__estrela {
-  fill: var(--mt-branco);
-  opacity: 0.4;
-}
-
-.heroi__tracado {
-  stroke: var(--mt-lavanda-texto);
-  stroke-width: 2;
-  stroke-dasharray: 6 7;
-  stroke-dashoffset: 500;
-  animation: tracar-rota 1.4s var(--easing-padrao) 0.2s forwards;
-}
-
-.heroi__pino circle:first-child {
-  fill: var(--cor-acao-fundo-suave);
-  stroke: var(--mt-lavanda-texto);
-  stroke-width: 1.5;
-}
-
-.heroi__pino--proximo circle:first-child {
-  fill: var(--mt-lima);
-  stroke: var(--mt-lima);
-}
-
-@keyframes tracar-rota {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .heroi__tracado {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
 }
 
 /* ---------- Lado do formulário (modo Operate) ---------- */
@@ -153,6 +157,21 @@
   color: var(--cor-texto-terciario);
 }
 
+/* Elevação sutil ao passar o mouse no botão de entrar. */
+.entrada__botao {
+  transition: transform 200ms var(--easing-saida);
+}
+
+.entrada__botao:has(button:hover) {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrada__botao {
+    transition: none;
+  }
+}
+
 @media (max-width: 860px) {
   .pagina {
     grid-template-columns: 1fr;
@@ -166,18 +185,9 @@
     margin-top: var(--esp-20);
     font-size: 36px;
   }
-
-  .heroi__rota {
-    margin-top: var(--esp-20);
-    max-height: 140px;
-  }
 }
 
 @media (max-width: 420px) {
-  .heroi__rota {
-    display: none;
-  }
-
   .entrada__titulo {
     font-size: 36px;
   }

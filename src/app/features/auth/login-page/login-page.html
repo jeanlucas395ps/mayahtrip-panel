@@ -1,67 +1,55 @@
 <div class="pagina">
   <section class="heroi" aria-hidden="true">
-    <div class="heroi__marca">
+    <img src="/photos/rio_cristo_redentor.jpg" alt="" class="heroi__foto" />
+    <div class="heroi__veu"></div>
+
+    <div class="heroi__marca heroi__entra">
       <img src="/brand/mayahtrip-logo-oficial.svg" alt="mayahtrip" />
     </div>
 
-    <h1 class="heroi__slogan">
-      {{ i18n.t('auth.heroSlogan1') }}<br />
-      <em>{{ i18n.t('auth.heroSlogan2') }}</em>
-    </h1>
-    <p class="heroi__texto">{{ i18n.t('auth.heroTexto') }}</p>
-
-    <svg class="heroi__rota" viewBox="0 0 400 260" fill="none">
-      <circle class="heroi__estrela" cx="40" cy="40" r="1.4" />
-      <circle class="heroi__estrela" cx="340" cy="30" r="1.8" />
-      <circle class="heroi__estrela" cx="370" cy="110" r="1.2" />
-      <circle class="heroi__estrela" cx="30" cy="150" r="1.6" />
-      <circle class="heroi__estrela" cx="150" cy="20" r="1.2" />
-
-      <path class="heroi__tracado" d="M60 210 C 120 230, 150 120, 210 100 S 320 150, 350 70" stroke-linecap="round" stroke-dasharray="6 7" />
-
-      <g class="heroi__pino heroi__pino--visitado">
-        <circle cx="60" cy="210" r="7" />
-        <circle cx="60" cy="210" r="3" fill="var(--mt-noite-splash)" />
-      </g>
-      <g class="heroi__pino heroi__pino--visitado">
-        <circle cx="210" cy="100" r="7" />
-        <circle cx="210" cy="100" r="3" fill="var(--mt-noite-splash)" />
-      </g>
-      <g class="heroi__pino heroi__pino--proximo">
-        <circle cx="350" cy="70" r="10" />
-        <circle cx="350" cy="70" r="4" fill="var(--mt-noite-splash)" />
-      </g>
-    </svg>
+    <div>
+      <h1 class="heroi__slogan heroi__entra heroi__entra--1">
+        {{ i18n.t('auth.heroSlogan1') }}<br />
+        <em>{{ i18n.t('auth.heroSlogan2') }}</em>
+      </h1>
+      <p class="heroi__texto heroi__entra heroi__entra--2">{{ i18n.t('auth.heroTexto') }}</p>
+    </div>
   </section>
 
   <section class="entrada">
     <div class="entrada__corpo">
-      <h2 class="entrada__titulo">{{ i18n.t('auth.titulo') }}</h2>
-      <p class="entrada__subtitulo">{{ i18n.t('auth.subtitulo') }}</p>
+      <h2 class="entrada__titulo heroi__entra">{{ i18n.t('auth.titulo') }}</h2>
+      <p class="entrada__subtitulo heroi__entra heroi__entra--1">{{ i18n.t('auth.subtitulo') }}</p>
 
       <form class="formulario" [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
-        <mt-form-field
-          [rotulo]="i18n.t('auth.campoEmail')"
-          [obrigatorio]="true"
-          [erro]="formulario.controls.email.touched && formulario.controls.email.invalid ? i18n.t('auth.campoEmail') : null"
-        >
-          <input type="email" formControlName="email" autocomplete="username" />
-        </mt-form-field>
+        <div class="heroi__entra heroi__entra--2">
+          <mt-form-field
+            [rotulo]="i18n.t('auth.campoEmail')"
+            [obrigatorio]="true"
+            [erro]="formulario.controls.email.touched && formulario.controls.email.invalid ? i18n.t('auth.campoEmail') : null"
+          >
+            <input type="email" formControlName="email" autocomplete="username" />
+          </mt-form-field>
+        </div>
 
-        <mt-form-field [rotulo]="i18n.t('auth.campoSenha')" [obrigatorio]="true">
-          <input type="password" formControlName="senha" autocomplete="current-password" />
-        </mt-form-field>
+        <div class="heroi__entra heroi__entra--3">
+          <mt-form-field [rotulo]="i18n.t('auth.campoSenha')" [obrigatorio]="true">
+            <input type="password" formControlName="senha" autocomplete="current-password" />
+          </mt-form-field>
+        </div>
 
         @if (erro()) {
           <p class="formulario__erro">{{ i18n.t(erro()!) }}</p>
         }
 
-        <mt-button tipo="submit" tamanho="lg" [largoTotal]="true" [carregando]="carregando()">
-          {{ carregando() ? i18n.t('auth.entrando') : i18n.t('auth.botaoEntrar') }}
-        </mt-button>
+        <div class="entrada__botao heroi__entra heroi__entra--4">
+          <mt-button tipo="submit" tamanho="lg" [largoTotal]="true" [carregando]="carregando()">
+            {{ carregando() ? i18n.t('auth.entrando') : i18n.t('auth.botaoEntrar') }}
+          </mt-button>
+        </div>
       </form>
 
-      <p class="entrada__rodape">{{ i18n.t('auth.semConta') }}</p>
+      <p class="entrada__rodape heroi__entra heroi__entra--4">{{ i18n.t('auth.semConta') }}</p>
     </div>
   </section>
 </div>

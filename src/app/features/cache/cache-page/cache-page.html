@@ -1,0 +1,48 @@
+<div class="pagina__topo">
+  <div>
+    <h1 class="pagina__titulo">{{ i18n.t('cache.titulo') }}</h1>
+    <p class="pagina__subtitulo">{{ i18n.t('cache.subtitulo') }}</p>
+  </div>
+  <mt-button variante="contorno" (click)="carregar()">{{ i18n.t('cache.atualizar') }}</mt-button>
+</div>
+
+@if (carregando() && !grupos().length) {
+  <div class="carregando"><mt-spinner [tamanho]="32" /></div>
+} @else if (erro() && !grupos().length) {
+  <mt-card class="erro-card">
+    <p>{{ erro() }}</p>
+    <mt-button variante="contorno" (click)="carregar()">{{ i18n.t('comum.tentarNovamente') }}</mt-button>
+  </mt-card>
+} @else {
+  <div class="grupos">
+    @for (grupo of grupos(); track grupo.id) {
+      <mt-card class="grupo">
+        <div class="grupo__topo">
+          <div>
+            <h2>{{ grupo.label }}</h2>
+            <p class="grupo__prefixo"><code>{{ grupo.prefix }}*</code></p>
+          </div>
+          <mt-badge tom="info">{{ grupo.keyCount }} {{ i18n.t('cache.chaves') }}</mt-badge>
+        </div>
+
+        <div class="grupo__acoes">
+          <mt-button variante="perigo" (click)="limpar(grupo)">{{ i18n.t('cache.limparRenovar') }}</mt-button>
+        </div>
+
+        @if (grupo.sample.length) {
+          <ul class="grupo__chaves">
+            @for (item of grupo.sample; track item.key) {
+              <li>
+                <code class="chave">{{ item.key }}</code>
+                <span class="ttl">{{ formatarTtl(item.ttlSeconds) }}</span>
+                <mt-button variante="fantasma" (click)="apagarChave(item.key)">{{ i18n.t('cache.apagar') }}</mt-button>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="grupo__vazio">{{ i18n.t('cache.vazio') }}</p>
+        }
+      </mt-card>
+    }
+  </div>
+}
