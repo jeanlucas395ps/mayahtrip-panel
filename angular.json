@@ -36,7 +36,8 @@
             "buildTarget": "::development",
             "coverage": true,
             "coverageReporters": ["text", "text-summary"],
-            "coverageInclude": ["src/app/**/*.ts"]
+            "coverageInclude": ["src/app/**/*.ts"],
+            "coverageThresholds": { "statements": 95, "branches": 95, "functions": 95, "lines": 95 }
           }
         }
       }
