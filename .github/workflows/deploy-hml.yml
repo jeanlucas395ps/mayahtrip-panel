@@ -1,0 +1,55 @@
+name: Deploy HML
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: hml-admin-painel-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Testes unitários
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  deploy:
+    name: Deploy HML
+    needs: test
+    runs-on: ubuntu-latest
+    environment: hml
+    env:
+      DEPLOY_SSH_HOST: ${{ vars.DEPLOY_SSH_HOST }}
+      DEPLOY_API_BASE: ${{ vars.DEPLOY_API_BASE }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: SSH agent
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.DEPLOY_SSH_PRIVATE_KEY }}
+
+      - name: Known hosts
+        env:
+          KNOWN: ${{ secrets.DEPLOY_SSH_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          HOST="${DEPLOY_SSH_HOST:-root@72.62.138.110}"
+          HOST="${HOST#*@}"
+          if [ -n "$KNOWN" ]; then
+            printf '%s\n' "$KNOWN" >> ~/.ssh/known_hosts
+          else
+            ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
+          fi
+
+      - name: Deploy (mesmo script do manual)
+        run: ./scripts/deploy-admin-painel.sh
