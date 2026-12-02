@@ -108,8 +108,57 @@ web_release_write_vhost_http() {
 HTTP
 }
 
+# KAN-98: hashes CSP dos <script> inline do index.html (Angular/Flutter geram
+# scripts inline). Devolve "'sha256-...' 'sha256-...'" para o script-src.
+# Ignora comentários HTML (o build do Flutter duplica o bootstrap num comentário)
+# e scripts com src. Sem node, falha antes de trocar a release.
+web_release_csp_script_hashes() {
+  local index_html="${1:-}"
+  [[ -f "$index_html" ]] || return 0
+  command -v node >/dev/null 2>&1 || {
+    printf 'ERRO: node em falta para calcular hashes CSP\n' >&2
+    return 1
+  }
+  node - "$index_html" <<'NODE'
+const fs = require('fs');
+const crypto = require('crypto');
+const html = fs.readFileSync(process.argv[2], 'utf8');
+const lower = html.toLowerCase();
+const hashes = [];
+let i = 0;
+while (i < html.length) {
+  const lt = html.indexOf('<', i);
+  if (lt === -1) break;
+  if (lower.startsWith('<!--', lt)) {
+    const end = lower.indexOf('-->', lt + 4);
+    i = end === -1 ? html.length : end + 3;
+    continue;
+  }
+  if (lower.startsWith('<script', lt)) {
+    const gt = html.indexOf('>', lt);
+    if (gt === -1) break;
+    const tag = html.slice(lt, gt + 1);
+    const close = lower.indexOf('</script>', gt + 1);
+    if (close === -1) break;
+    const content = html.slice(gt + 1, close);
+    if (!/\bsrc\s*=/.test(tag) && content.trim()) {
+      const digest = crypto.createHash('sha256').update(content, 'utf8').digest('base64');
+      hashes.push(`'sha256-${digest}'`);
+    }
+    i = close + '</script>'.length;
+    continue;
+  }
+  i = lt + 1;
+}
+process.stdout.write([...new Set(hashes)].join(' '));
+NODE
+}
+
 web_release_write_vhost_ssl() {
   local dest="$1" domain="$2" docroot="$3"
+  local hashes="${4:-}"
+  local script_src="'self'"
+  [[ -n "$hashes" ]] && script_src="'self' ${hashes}"
   local cache
   cache="$(web_release_cache_block)"
   cat >"$dest" <<SSL
@@ -133,7 +182,8 @@ ${cache}
     # KAN-98: CSP enforce (defesa em profundidade; HSTS/nosniff ficam na KAN-74).
     # Angular: scripts do próprio host, estilos inline do runtime, Google Fonts,
     # imagens https (bandeiras/flagcdn) e API v2. frame-ancestors fecha iframes.
-    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api-v2.mayahtrip.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    # Os hashes cobrem apenas os <script> inline gerados no index.html.
+    Header always set Content-Security-Policy "default-src 'self'; script-src ${script_src}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api-v2.mayahtrip.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
     ErrorLog \${APACHE_LOG_DIR}/${domain}-error.log
     CustomLog \${APACHE_LOG_DIR}/${domain}-access.log combined
     SSLCertificateFile /etc/letsencrypt/live/${domain}/fullchain.pem

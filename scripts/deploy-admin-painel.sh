@@ -156,6 +156,7 @@ ssh_teste env \
 set -euo pipefail
 $(cat "$SCRIPT_DIR/lib/web-release.sh")
 
+CSP_HASHES=\$(web_release_csp_script_hashes "\$RELEASE_DIR/index.html")
 web_release_swap_current "\$RELEASES_BASE" "\$RELEASE_DIR" "\$KEEP_RELEASES"
 
 tmp_http=\$(mktemp)
@@ -167,7 +168,7 @@ sudo a2ensite "\${DOMAIN}.conf" >/dev/null 2>&1 || true
 
 # UMA configtest + UMA reload no máximo, mesmo se HTTP e SSL mudarem.
 if [[ -f /etc/letsencrypt/live/\${DOMAIN}/fullchain.pem ]]; then
-  web_release_write_vhost_ssl "\$tmp_ssl" "\$DOMAIN" "\$CURRENT_LINK"
+  web_release_write_vhost_ssl "\$tmp_ssl" "\$DOMAIN" "\$CURRENT_LINK" "\$CSP_HASHES"
   sudo a2ensite "\${DOMAIN}-le-ssl.conf" >/dev/null 2>&1 || true
   web_release_apply_vhosts_once "\$VHOST_HTTP" "\$tmp_http" "\$VHOST_SSL" "\$tmp_ssl"
 else
