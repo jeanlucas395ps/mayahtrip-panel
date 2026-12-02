@@ -194,11 +194,13 @@ ${cache}
 SSL
 }
 
-web_release__sudo_or() {
-  if command -v sudo >/dev/null 2>&1 && sudo -n true 2>/dev/null; then
-    sudo "$@"
-  else
+# KAN-104: operações de root passam por sudo allowlist (-n). Nas simulações
+# locais, DEPLOY_SUDO=0 executa o comando diretamente.
+web_release_sudo() {
+  if [[ "${DEPLOY_SUDO:-1}" == "0" ]]; then
     "$@"
+  else
+    sudo -n "$@"
   fi
 }
 
@@ -214,9 +216,10 @@ web_release_install_vhost() {
   local bak=""
   if [[ -f "$dest" ]]; then
     bak="$(mktemp)"
-    cp -a "$dest" "$bak"
+    cp "$dest" "$bak"
+    chmod 644 "$bak"
   fi
-  web_release__sudo_or cp "$src" "$dest"
+  web_release_sudo cp "$src" "$dest"
   echo "vhost preparado: $dest"
   echo "bak=${bak}"
   echo "changed"
@@ -233,7 +236,7 @@ web_release_finalize_apache() {
     return 0
   fi
   local cfg_ok=0
-  if web_release__sudo_or apache2ctl configtest; then
+  if web_release_sudo apache2ctl configtest; then
     cfg_ok=1
   else
     cfg_ok=0
@@ -245,10 +248,10 @@ web_release_finalize_apache() {
       local dest="${line%%|*}"
       local bak="${line#*|}"
       if [[ -n "$bak" && -f "$bak" ]]; then
-        web_release__sudo_or cp "$bak" "$dest"
+        web_release_sudo cp "$bak" "$dest"
         rm -f "$bak"
       else
-        web_release__sudo_or rm -f "$dest"
+        web_release_sudo rm -f "$dest"
       fi
     done <<<"$bak_map"
     return 1
@@ -258,7 +261,7 @@ web_release_finalize_apache() {
     local bak="${line#*|}"
     [[ -n "$bak" && -f "$bak" ]] && rm -f "$bak"
   done <<<"$bak_map"
-  web_release__sudo_or systemctl reload apache2
+  web_release_sudo systemctl reload apache2
   echo "vhosts actualizados e Apache recarregado (1x)"
   echo "reload"
 }
