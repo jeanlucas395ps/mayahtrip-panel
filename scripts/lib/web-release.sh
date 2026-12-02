@@ -130,6 +130,10 @@ web_release_write_vhost_ssl() {
         RewriteRule . /index.html [L]
     </Directory>
 ${cache}
+    # KAN-98: CSP enforce (defesa em profundidade; HSTS/nosniff ficam na KAN-74).
+    # Angular: scripts do próprio host, estilos inline do runtime, Google Fonts,
+    # imagens https (bandeiras/flagcdn) e API v2. frame-ancestors fecha iframes.
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api-v2.mayahtrip.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
     ErrorLog \${APACHE_LOG_DIR}/${domain}-error.log
     CustomLog \${APACHE_LOG_DIR}/${domain}-access.log combined
     SSLCertificateFile /etc/letsencrypt/live/${domain}/fullchain.pem
