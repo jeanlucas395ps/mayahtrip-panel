@@ -4,10 +4,10 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-SSH_HOST="${DEPLOY_SSH_HOST:-root@72.62.138.110}"
+SSH_HOST="${DEPLOY_SSH_HOST:-deploy@72.62.138.110}"
 RELEASES_BASE="${DEPLOY_RELEASES_BASE:-/var/www/admin-painel-releases}"
 
-ssh_teste() { ssh -o StrictHostKeyChecking=accept-new "$SSH_HOST" "$@"; }
+ssh_teste() { ssh -o StrictHostKeyChecking=yes "$SSH_HOST" "$@"; }
 info() { printf '\n==> %s\n' "$*"; }
 
 info "Rollback admin-painel em $RELEASES_BASE"

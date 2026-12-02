@@ -11,7 +11,10 @@ set -euo pipefail
 
 PANEL_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-SSH_HOST="${DEPLOY_SSH_HOST:-root@72.62.138.110}"
+# KAN-104: deploy diário como utilizador dedicado; root só em bootstrap explícito.
+SSH_HOST="${DEPLOY_SSH_HOST:-deploy@72.62.138.110}"
+BOOTSTRAP_HOST="${DEPLOY_BOOTSTRAP_HOST:-}"
+SSH_OPTS=(-o StrictHostKeyChecking=yes)
 # DocumentRoot vivo antigo permanece intocado para rollback pelo vhost antigo.
 LEGACY_WEB_DIR="${DEPLOY_TARGET_DIR:-/var/www/admin-painel}"
 # Nova raiz de releases atómicas (KAN-133).
@@ -23,7 +26,9 @@ KEEP_RELEASES="${DEPLOY_KEEP_RELEASES:-5}"
 VHOST_HTTP="/etc/apache2/sites-available/${DOMAIN}.conf"
 VHOST_SSL="/etc/apache2/sites-available/${DOMAIN}-le-ssl.conf"
 
-ssh_teste() { ssh -o StrictHostKeyChecking=accept-new "$SSH_HOST" "$@"; }
+ssh_teste() { ssh "${SSH_OPTS[@]}" "$SSH_HOST" "$@"; }
+ssh_bootstrap() { ssh "${SSH_OPTS[@]}" "$BOOTSTRAP_HOST" "$@"; }
+rsync_teste() { rsync -e "ssh -o StrictHostKeyChecking=yes" "$@"; }
 info() { printf '\n==> %s\n' "$*"; }
 die() { printf 'ERRO: %s\n' "$*" >&2; exit 1; }
 
@@ -71,11 +76,9 @@ elif [[ ! -w "$src_pai" ]]; then
   falhas+=("sem permissão de escrita em $src_pai")
 fi
 
-if ! sudo -n true 2>/dev/null; then
-  falhas+=("sudo sem password/NOPASSWD indisponível (necessário para Apache)")
-fi
+# KAN-104: sudo por allowlist; `sudo -n true` não é permitido de propósito.
 if ! sudo -n apache2ctl -M >/dev/null 2>&1; then
-  falhas+=("sudo apache2ctl indisponível")
+  falhas+=("sudo apache2ctl indisponível (allowlist KAN-104)")
 fi
 
 if (( ${#falhas[@]} > 0 )); then
@@ -90,8 +93,11 @@ mkdir -p "$PANEL_SRC"
 printf 'Preflight OK (BASE=%s SRC=%s)\n' "$RELEASES_BASE" "$PANEL_SRC"
 PREFLIGHT
 
-info "1/5 Bootstrap Node (sem a2enmod de módulos novos)"
-ssh_teste "bash -s" <<BOOT
+# KAN-104: instalar Node exige root — ação pontual, não parte do deploy diário.
+if [[ "${DEPLOY_BOOTSTRAP:-0}" == "1" ]]; then
+  [[ -n "$BOOTSTRAP_HOST" ]] || die "DEPLOY_BOOTSTRAP=1 exige DEPLOY_BOOTSTRAP_HOST (ex.: root@host)."
+  info "1/5 Bootstrap Node como root ($BOOTSTRAP_HOST)"
+  ssh_bootstrap "bash -s" <<BOOT
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 NODE_MAJOR="\$(node -v 2>/dev/null | sed -n 's/^v\\([0-9]*\\).*/\\1/p' || true)"
@@ -102,10 +108,13 @@ fi
 # NÃO corre a2enmod: headers/rewrite só se já estiverem activos no Apache.
 printf 'Node: %s\n' "\$(node -v)"
 BOOT
+else
+  info "1/5 Bootstrap Node ignorado (use DEPLOY_BOOTSTRAP=1 para ações root pontuais)"
+fi
 
 info "2/5 Sincronizando código → $PANEL_SRC"
 # --delete no source tree (não no DocumentRoot vivo).
-rsync -az --delete \
+rsync_teste -az --delete \
   --exclude '.git' \
   --exclude 'node_modules' \
   --exclude 'dist' \
@@ -137,7 +146,8 @@ rsync -a "$SRC_BUILD/" "$RELEASE_DIR/"
 cat > "$RELEASE_DIR/config.js" <<CFG
 window.__MAYAHTRIP_API_BASE__ = '$API_BASE';
 CFG
-chown -R www-data:www-data "$RELEASE_DIR"
+# KAN-104: sem chown para www-data; deploy:www-data já é dono e o Apache lê.
+chmod -R u+rwX,go+rX "$RELEASE_DIR"
 test -f "$RELEASE_DIR/index.html"
 printf 'release pronta: %s\n' "$RELEASE_DIR"
 EOF
@@ -164,12 +174,12 @@ tmp_ssl=\$(mktemp)
 trap 'rm -f "\$tmp_http" "\$tmp_ssl"' EXIT
 
 web_release_write_vhost_http "\$tmp_http" "\$DOMAIN"
-sudo a2ensite "\${DOMAIN}.conf" >/dev/null 2>&1 || true
+web_release_sudo a2ensite "\${DOMAIN}.conf" >/dev/null 2>&1 || true
 
 # UMA configtest + UMA reload no máximo, mesmo se HTTP e SSL mudarem.
 if [[ -f /etc/letsencrypt/live/\${DOMAIN}/fullchain.pem ]]; then
   web_release_write_vhost_ssl "\$tmp_ssl" "\$DOMAIN" "\$CURRENT_LINK" "\$CSP_HASHES"
-  sudo a2ensite "\${DOMAIN}-le-ssl.conf" >/dev/null 2>&1 || true
+  web_release_sudo a2ensite "\${DOMAIN}-le-ssl.conf" >/dev/null 2>&1 || true
   web_release_apply_vhosts_once "\$VHOST_HTTP" "\$tmp_http" "\$VHOST_SSL" "\$tmp_ssl"
 else
   web_release_apply_vhosts_once "\$VHOST_HTTP" "\$tmp_http"
