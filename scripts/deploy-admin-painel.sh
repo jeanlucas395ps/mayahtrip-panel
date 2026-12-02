@@ -62,18 +62,26 @@ precisa_cmd mkdir
 precisa_cmd date
 precisa_cmd npm
 
-pai="$(dirname "$RELEASES_BASE")"
-if [[ ! -d "$pai" ]]; then
-  falhas+=("pasta pai inexistente: $pai")
-elif [[ ! -w "$pai" ]]; then
-  falhas+=("sem permissão de escrita em $pai")
+if [[ -e "$RELEASES_BASE" ]]; then
+  [[ -w "$RELEASES_BASE" ]] || falhas+=("sem permissão de escrita em $RELEASES_BASE")
+else
+  pai="$(dirname "$RELEASES_BASE")"
+  if [[ ! -d "$pai" ]]; then
+    falhas+=("pasta pai inexistente: $pai")
+  elif [[ ! -w "$pai" ]]; then
+    falhas+=("sem permissão de escrita em $pai")
+  fi
 fi
 
-src_pai="$(dirname "$PANEL_SRC")"
-if [[ ! -d "$src_pai" ]]; then
-  falhas+=("pasta pai do código inexistente: $src_pai")
-elif [[ ! -w "$src_pai" ]]; then
-  falhas+=("sem permissão de escrita em $src_pai")
+if [[ -e "$PANEL_SRC" ]]; then
+  [[ -w "$PANEL_SRC" ]] || falhas+=("sem permissão de escrita em $PANEL_SRC")
+else
+  src_pai="$(dirname "$PANEL_SRC")"
+  if [[ ! -d "$src_pai" ]]; then
+    falhas+=("pasta pai do código inexistente: $src_pai")
+  elif [[ ! -w "$src_pai" ]]; then
+    falhas+=("sem permissão de escrita em $src_pai")
+  fi
 fi
 
 # KAN-104: sudo por allowlist; `sudo -n true` não é permitido de propósito.
