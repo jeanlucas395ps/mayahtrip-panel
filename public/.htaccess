@@ -1,0 +1,7 @@
+# KAN-106 (QA 10557): área autenticada fora dos buscadores.
+# O header vai no próprio build (public/ → release), por isso não depende de o deploy conseguir
+# reescrever o vhost SSL (o deploy corre como utilizador sem root, KAN-104). O vhost tem AllowOverride All.
+# O robots.txt fica com Allow para o Google conseguir ler o noindex.
+<IfModule mod_headers.c>
+    Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+</IfModule>

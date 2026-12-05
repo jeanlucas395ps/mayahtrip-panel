@@ -220,7 +220,9 @@ grep -q 'Header always set X-Robots-Tag "noindex, nofollow, noarchive"' "$vhost_
   || { echo "FALHA: vhost SSL sem X-Robots-Tag noindex" >&2; exit 1; }
 printf 'User-agent: *\nAllow: /\n' | cmp -s - "$ROOT/public/robots.txt" \
   || { echo "FALHA: public/robots.txt ausente ou diferente de Allow + noindex" >&2; exit 1; }
-echo "OK: X-Robots-Tag no vhost e robots.txt válido"
+grep -q 'Header always set X-Robots-Tag "noindex, nofollow, noarchive"' "$ROOT/public/.htaccess" \
+  || { echo "FALHA: public/.htaccess sem X-Robots-Tag noindex (o build não leva o header)" >&2; exit 1; }
+echo "OK: X-Robots-Tag no vhost e no .htaccess do build, robots.txt válido"
 
 echo
 echo "SIMULAÇÃO KAN-133 (admin-painel) OK"

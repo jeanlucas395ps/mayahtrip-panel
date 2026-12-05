@@ -191,6 +191,9 @@ if [[ -f /etc/letsencrypt/live/\${DOMAIN}/fullchain.pem ]]; then
   web_release_apply_vhosts_once "\$VHOST_HTTP" "\$tmp_http" "\$VHOST_SSL" "\$tmp_ssl"
 else
   web_release_apply_vhosts_once "\$VHOST_HTTP" "\$tmp_http"
+  # KAN-106 (QA 10557): como utilizador sem root (KAN-104) o certificado em /etc/letsencrypt/live não é
+  # legível, então este teste dá falso e o vhost SSL deixava de ser sincronizado em silêncio.
+  printf 'AVISO: certificado ilegível para %s: vhost SSL NÃO sincronizado (CSP/headers do vhost ficam como estão). O X-Robots-Tag vai no .htaccess do build.\\n' "\$DOMAIN" >&2
 fi
 
 printf 'Nota: %s permanece intocado (rollback pelo vhost antigo).\\n' "\$LEGACY_WEB_DIR"
