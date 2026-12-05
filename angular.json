@@ -16,7 +16,11 @@
             "tsConfig": "tsconfig.app.json",
             "styles": ["src/app/core/styles/fonts.css", "src/app/core/styles/tokens.css", "src/styles.css"],
             "assets": [{ "glob": "**/*", "input": "public" }],
-            "optimization": { "fonts": { "inline": false } }
+            "optimization": { "fonts": { "inline": false } },
+            "budgets": [
+              { "type": "initial", "maximumWarning": "560kB", "maximumError": "700kB" },
+              { "type": "anyComponentStyle", "maximumWarning": "8kB", "maximumError": "16kB" }
+            ]
           },
           "configurations": {
             "development": {
