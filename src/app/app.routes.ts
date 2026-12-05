@@ -1,10 +1,13 @@
 import type { Routes } from '@angular/router';
 import { authGuard } from './core/auth/auth.guard';
+import { LoginPage } from './features/auth/login-page/login-page';
 
 export const routes: Routes = [
   {
+    // KAN-140: eager de propósito. É a primeira tela e o LCP; em lazy, o main.js
+    // abria uma cadeia de chunks (RTT por degrau) antes de a foto poder pintar.
     path: 'entrar',
-    loadComponent: () => import('./features/auth/login-page/login-page').then((m) => m.LoginPage),
+    component: LoginPage,
   },
   {
     path: '',
