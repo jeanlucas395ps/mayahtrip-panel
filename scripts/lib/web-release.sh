@@ -25,7 +25,10 @@ web_release_swap_current() {
     local drop=$(( count - keep ))
     local i
     for ((i = 0; i < drop; i++)); do
-      rm -rf "$base/releases/${all[i]}"
+      local old="$base/releases/${all[i]}"
+      if ! rm -rf "$old"; then
+        echo "::warning::Falha ao apagar release antiga: $old"
+      fi
     done
   fi
   printf 'current -> %s (releases=%s)\n' "$(readlink -f "$base/current")" "$(ls -1 "$base/releases" | wc -l)"
