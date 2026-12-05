@@ -14,7 +14,7 @@
             "index": "src/index.html",
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
-            "styles": ["src/app/core/styles/tokens.css", "src/styles.css"],
+            "styles": ["src/app/core/styles/fonts.css", "src/app/core/styles/tokens.css", "src/styles.css"],
             "assets": [{ "glob": "**/*", "input": "public" }],
             "optimization": { "fonts": { "inline": false } }
           },
