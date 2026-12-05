@@ -15,6 +15,18 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
     <meta name="theme-color" content="#120F2A" />
     <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- KAN-140: foto de capa do login (LCP). A <img> só nasce depois do main.js e dos
+         chunks lazy; o preload faz o pedido começar com o HTML. src/srcset/sizes têm de
+         ser idênticos aos da <img> em login-page.html (há teste). -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/photos/rio_cristo_redentor-834.webp"
+      imagesrcset="/photos/rio_cristo_redentor-480.webp 480w, /photos/rio_cristo_redentor-834.webp 834w"
+      imagesizes="(max-width: 860px) 100vw, 53vw"
+      fetchpriority="high"
+    />
   </head>
   <body>
     <script src="/config.js"></script>
