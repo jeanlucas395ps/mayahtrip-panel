@@ -19,6 +19,7 @@ import { DICIONARIO_FILAS } from './dicionarios/filas';
 import { DICIONARIO_FINANCEIRO } from './dicionarios/financeiro';
 import { DICIONARIO_HUB_CONTEUDO } from './dicionarios/hub-conteudo';
 import { DICIONARIO_LOGS_ASAAS } from './dicionarios/logs-asaas';
+import { DICIONARIO_LOGS_CHAMADAS } from './dicionarios/logs-chamadas';
 import { DICIONARIO_LUGARES_RELEVANTES } from './dicionarios/lugares-relevantes';
 import { DICIONARIO_MALA } from './dicionarios/mala';
 import { DICIONARIO_MAYA } from './dicionarios/maya';
@@ -57,6 +58,7 @@ const DICIONARIOS: Dicionario[] = [
   DICIONARIO_ESTORNO,
   DICIONARIO_METODOS_PAGAMENTO,
   DICIONARIO_LOGS_ASAAS,
+  DICIONARIO_LOGS_CHAMADAS,
   DICIONARIO_EXPIRACAO,
   DICIONARIO_MAYA,
   DICIONARIO_MALA,

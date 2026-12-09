@@ -126,6 +126,16 @@ export const routes: Routes = [
         data: { titulo: 'metodos.titulo' },
       },
       {
+        path: 'logs-gpt',
+        loadComponent: () => import('./features/logs-chamadas/logs-chamadas-page/logs-chamadas-page').then((m) => m.LogsChamadasPage),
+        data: { titulo: 'logsChamadas.tituloGpt', provedor: 'gpt' },
+      },
+      {
+        path: 'logs-google',
+        loadComponent: () => import('./features/logs-chamadas/logs-chamadas-page/logs-chamadas-page').then((m) => m.LogsChamadasPage),
+        data: { titulo: 'logsChamadas.tituloGoogle', provedor: 'google' },
+      },
+      {
         path: 'logs-asaas',
         loadComponent: () => import('./features/logs-asaas/logs-asaas-page/logs-asaas-page').then((m) => m.LogsAsaasPage),
         data: { titulo: 'logs.titulo' },
