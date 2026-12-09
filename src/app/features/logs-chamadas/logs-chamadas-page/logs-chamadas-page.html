@@ -1,0 +1,29 @@
+<div class="pagina__topo">
+  <h1 class="pagina__titulo">{{ provedor() === 'gpt' ? i18n.t('logsChamadas.tituloGpt') : i18n.t('logsChamadas.tituloGoogle') }}</h1>
+  <p class="pagina__subtitulo">{{ provedor() === 'gpt' ? i18n.t('logsChamadas.subtituloGpt') : i18n.t('logsChamadas.subtituloGoogle') }}</p>
+</div>
+
+<mt-card [semPadding]="true">
+  <mt-data-table
+    [colunas]="colunas"
+    [linhas]="linhas()"
+    [carregando]="carregando()"
+    [tituloVazio]="i18n.t('logsChamadas.vazio')"
+    iconeVazio="lista"
+    [clicavel]="true"
+    (linhaClicada)="abrir($event)"
+  />
+</mt-card>
+
+@if (aberta(); as item) {
+  <mt-card>
+    <p class="detalhe__meta">{{ item.method }} {{ item.url }}</p>
+    @if (item.errorMessage) {
+      <p class="detalhe__erro">{{ i18n.t('logsChamadas.erro') }}: {{ item.errorMessage }}</p>
+    }
+    <h2 class="detalhe__titulo">{{ i18n.t('logsChamadas.pedido') }}</h2>
+    <pre class="detalhe__json">{{ texto(item.requestPayload) }}</pre>
+    <h2 class="detalhe__titulo">{{ i18n.t('logsChamadas.resposta') }}</h2>
+    <pre class="detalhe__json">{{ texto(item.responsePayload) }}</pre>
+  </mt-card>
+}
